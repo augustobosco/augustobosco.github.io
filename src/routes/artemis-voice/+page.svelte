@@ -52,7 +52,8 @@
 			workflow: 'Workflow',
 			specs: 'Specs',
 			faq: 'FAQ',
-			portfolio: 'Back to portfolio'
+			portfolio: 'Back to portfolio',
+			portfolioShort: 'Portfolio' // lo que dice el botón en teléfonos
 		},
 
 		hero: {
@@ -372,7 +373,8 @@
 
 			<!-- Vuelve a la página principal del portfolio -->
 			<a class="portfolio-link" href="/">
-				{t.nav.portfolio}
+				<span class="label-long">{t.nav.portfolio}</span>
+				<span class="label-short">{t.nav.portfolioShort}</span>
 			</a>
 		</div>
 	</header>
@@ -833,6 +835,10 @@
 		transition:
 			border-color 0.2s,
 			background 0.2s;
+	}
+
+	.portfolio-link .label-short {
+		display: none;
 	}
 
 	.portfolio-link:hover {
@@ -1617,9 +1623,28 @@
 			height: 26px;
 		}
 
+		/* Logo and "Portfolio" share the first row */
+		.bar-inner {
+			flex-wrap: wrap;
+		}
+
+		.brand {
+			min-width: 0;
+			flex-shrink: 1;
+		}
+
 		.portfolio-link {
-			padding: 0.45rem 0.9rem;
-			font-size: 0.8rem;
+			padding: 0.32rem 0.8rem;
+			font-size: 0.74rem;
+			flex-shrink: 0;
+		}
+
+		.portfolio-link .label-long {
+			display: none;
+		}
+
+		.portfolio-link .label-short {
+			display: inline;
 		}
 
 		.hero h1 {
