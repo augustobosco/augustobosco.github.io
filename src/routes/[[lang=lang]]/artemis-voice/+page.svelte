@@ -12,8 +12,8 @@
 	// Las capturas se cargan desde static/artemis-voice/.
 	// Los textos (inglés y japonés) están en src/lib/i18n/artemis-voice.ts
 
-	const CHECKOUT_URL = '#';
-	const DEMO_YOUTUBE_ID = '';
+	const CHECKOUT_URL: string = 'https://augustobloom.gumroad.com/l/artemisvoice';
+	const DEMO_YOUTUBE_ID: string = '';
 	const SUPPORT_EMAIL = 'augustobosco0@gmail.com';
 
 	import { onMount } from 'svelte';
@@ -115,10 +115,6 @@
 	<!-- ======================================================== -->
 	<header class="product-bar">
 		<div class="bar-inner">
-			<a class="back" href={`${prefix}/`}>
-				<span aria-hidden="true">←</span>
-				<span class="back-label">{t.nav.back}</span>
-			</a>
 
 			<a class="brand" href="#overview" onclick={(event) => goTo(event, 'overview')}>
 				<img src={`${IMAGE_FOLDER}/logo.png`} alt="" width="32" height="32" />
@@ -516,19 +512,6 @@
 		padding: 0 clamp(1rem, 3vw, 2rem);
 	}
 
-	.back {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.45rem;
-		color: var(--silver);
-		font-size: 0.88rem;
-		text-decoration: none;
-		transition: color 0.2s;
-	}
-
-	.back:hover {
-		color: var(--moonlight);
-	}
 
 	.brand {
 		display: inline-flex;
@@ -1328,10 +1311,6 @@
 	@media (max-width: 1100px) {
 		.anchors {
 			gap: 1.1rem;
-		}
-
-		.back-label {
-			display: none;
 		}
 	}
 

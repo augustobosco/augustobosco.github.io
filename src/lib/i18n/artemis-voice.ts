@@ -22,7 +22,6 @@ type Faq = { question: string; answer: string[] };
 
 export type ArtemisCopy = {
 	nav: {
-		back: string;
 		overview: string;
 		features: string;
 		workflow: string;
@@ -74,7 +73,6 @@ export type ArtemisCopy = {
 
 const en: ArtemisCopy = {
 	nav: {
-		back: 'Portfolio',
 		overview: 'Overview',
 		features: 'Features',
 		workflow: 'Workflow',
@@ -310,7 +308,6 @@ const en: ArtemisCopy = {
 
 const ja: ArtemisCopy = {
 	nav: {
-		back: 'ポートフォリオ',
 		overview: '概要',
 		features: '機能',
 		workflow: 'ワークフロー',
