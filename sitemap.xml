@@ -2,10 +2,6 @@
 
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-	<!-- ====================================================== -->
-	<!-- INGLÉS                                                -->
-	<!-- ====================================================== -->
-
 	<url>
 		<loc>https://augustobosco.com/</loc>
 	</url>
@@ -24,31 +20,6 @@
 
 	<url>
 		<loc>https://augustobosco.com/artemis-voice/</loc>
-	</url>
-
-
-	<!-- ====================================================== -->
-	<!-- JAPONÉS                                               -->
-	<!-- ====================================================== -->
-
-	<url>
-		<loc>https://augustobosco.com/ja/</loc>
-	</url>
-
-	<url>
-		<loc>https://augustobosco.com/ja/about/</loc>
-	</url>
-
-	<url>
-		<loc>https://augustobosco.com/ja/media/</loc>
-	</url>
-
-	<url>
-		<loc>https://augustobosco.com/ja/contact/</loc>
-	</url>
-
-	<url>
-		<loc>https://augustobosco.com/ja/artemis-voice/</loc>
 	</url>
 
 </urlset>
