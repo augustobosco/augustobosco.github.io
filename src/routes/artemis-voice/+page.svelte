@@ -62,7 +62,7 @@
 			subtitle:
 				'Artemis Voice is a voice-leading engine for your DAW. Give it a melody and it writes the other three voices, checks all four for counterpoint errors while you edit, and plays the result through your own instruments.',
 			buy: 'Buy Artemis Voice — $15',
-			demo: 'Watch demo',
+			demo: 'Watch the trailer',
 			imageAlt:
 				'Artemis Voice in the Edit view: four colored voices in a piano roll, chord symbols above them and a parallel-fifths warning in red.',
 			indicators: [
@@ -86,12 +86,12 @@
 		},
 
 		video: {
-			title: 'See it work',
+			title: 'Meet Artemis Voice',
 			body: 'One minute with Artemis Voice: four real voices, mistakes caught as you write, MIDI ready for your DAW.',
-			play: 'Play the demo video',
+			play: 'Play the trailer',
 			soon: 'Demo video coming soon',
 			soonDetail: 'Meanwhile, the screens below are the real plugin.',
-			frameTitle: 'Artemis Voice demo'
+			frameTitle: 'Artemis Voice trailer'
 		},
 
 		featuresTitle: 'A harmony partner that knows the rules',
