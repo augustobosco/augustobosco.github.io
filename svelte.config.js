@@ -9,20 +9,11 @@ const config = {
 		adapter: adapter(),
 
 		// ============================================================
-		// PRERENDER DE VERSIONES MULTIIDIOMA
+		// PRERENDER
 		// ============================================================
-		// '*' mantiene las URLs inglesas actuales.
-		//
-		// Las rutas japonesas se declaran explícitamente para que
-		// adapter-static genere sus archivos HTML durante el build.
+		// '*' genera todas las páginas del sitio durante el build.
 		prerender: {
-			entries: [
-				'*',
-				'/ja',
-				'/ja/about',
-				'/ja/media',
-				'/ja/contact'
-			]
+			entries: ['*']
 		}
 	}
 };
