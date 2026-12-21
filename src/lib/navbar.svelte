@@ -19,8 +19,16 @@
 	const t = $derived(navbarTranslations[lang]);
 
 	// ============================================================
+	// PÁGINA DE ARTEMIS VOICE
+	// ============================================================
+	// Solo en /artemis-voice/ (y /ja/artemis-voice/) la barra toma
+	// los colores del plugin. El resto del sitio sigue en violeta.
+	const artemisTheme = $derived(selected === 'artemis-voice');
+
+	// ============================================================
 	// SELECTOR DE IDIOMA
 	// ============================================================
+	/** @param {string} targetLanguage */
 	function languagePath(targetLanguage) {
 		const currentPath = page.url.pathname;
 
@@ -43,7 +51,7 @@
 	}
 </script>
 
-<section class="navbar">
+<section class="navbar" class:artemis-theme={artemisTheme}>
 
 	<!-- ======================================================== -->
 	<!-- NOMBRE                                                  -->
@@ -101,6 +109,14 @@
 			class:active={selected === 'media'}
 		>
 			{t.media}
+		</a>
+
+		<a
+			href={`${prefix}/artemis-voice/`}
+			class="tab tab-artemis"
+			class:active={selected === 'artemis-voice'}
+		>
+			{t.artemis}
 		</a>
 	</div>
 
@@ -346,6 +362,60 @@
 	}
 
 	/* ======================================================== */
+	/* ARTEMIS VOICE - COLORES PROPIOS                          */
+	/* ======================================================== */
+	/*
+		Solo se activan en la página de Artemis Voice
+		(clase artemis-theme). Azul noche que se funde con la
+		barra del producto, textos plateados y el enlace activo
+		en el celeste del botón de compra.
+	*/
+
+	.navbar.artemis-theme {
+		background:
+			radial-gradient(60% 140% at 50% 0%, rgba(95, 211, 230, 0.1), transparent 70%),
+			linear-gradient(180deg, #0c1422 0%, #070b12 100%);
+	}
+
+	.artemis-theme .title {
+		color: rgb(223, 231, 240);
+	}
+
+	.artemis-theme .title:hover,
+	.artemis-theme .title:active {
+		color: rgb(255, 255, 255);
+	}
+
+	.artemis-theme .subtitle {
+		color: rgb(143, 160, 180);
+	}
+
+	.artemis-theme .tab {
+		color: rgba(200, 214, 230, 0.55);
+	}
+
+	.artemis-theme .tab:hover {
+		color: rgb(255, 255, 255);
+	}
+
+	.artemis-theme .tab.active {
+		color: rgb(95, 211, 230);
+		text-shadow: 0 0 12px rgba(95, 211, 230, 0.55);
+	}
+
+	.artemis-theme .language-switcher a {
+		color: rgba(220, 230, 240, 0.45);
+	}
+
+	.artemis-theme .language-switcher a:hover {
+		color: rgb(255, 255, 255);
+	}
+
+	.artemis-theme .language-switcher .language-active {
+		color: rgb(168, 230, 241);
+	}
+
+	/* ======================================================== */
 	/* TELÉFONOS                                               */
 	/* ======================================================== */
 
@@ -457,6 +527,27 @@
 			margin-top: 0.45rem;
 			font-size: 0.78rem;
 			font-weight: 600;
+		}
+
+		/* ==================================================== */
+		/* ARTEMIS VOICE - TELÉFONO                           */
+		/* ==================================================== */
+		/*
+			En teléfono, ARTEMIS VOICE baja a su propia línea
+			centrada: ABOUT / CONTACT / MEDIA quedan igual.
+		*/
+
+		.tabs.english-tabs,
+		.tabs.japanese-tabs {
+			flex-wrap: wrap;
+			row-gap: 0.1rem;
+		}
+
+		.tab-artemis {
+			flex-basis: 100%;
+			justify-content: center;
+			font-size: 0.95rem;
+			letter-spacing: 0.16em;
 		}
 	}
 </style>

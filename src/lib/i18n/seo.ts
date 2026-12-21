@@ -22,6 +22,12 @@ export const seoTranslations = {
 			title: 'Contact | Augusto Bosco — Composer & Orchestrator',
 			description:
 				'Contact Augusto Bosco for composition, orchestration, music production, additional music and international remote collaboration.'
+		},
+
+		'/artemis-voice/': {
+			title: 'Artemis Voice — VST3 Voice Leading Engine | Augusto Bosco',
+			description:
+				'Artemis Voice is a VST3 MIDI engine for Windows that writes four-voice SATB harmony around your melody, flags counterpoint errors in real time and plays through your own instruments. $5, no DRM.'
 		}
 	},
 
@@ -56,6 +62,14 @@ export const seoTranslations = {
 
 			description:
 				'作曲、オーケストレーション、音楽制作、コラボレーションのご相談はこちらから。Augusto Bosco へのお問い合わせフォームとメール連絡先をご案内しています。'
+		},
+
+		'/artemis-voice/': {
+			title:
+				'Artemis Voice｜4声の声部進行エンジン（VST3）｜Augusto Bosco',
+
+			description:
+				'Artemis Voice は Windows 用の VST3 MIDI エンジンです。メロディに合わせて4声 SATB の和声を書き、対位法の誤りをリアルタイムで表示し、お手持ちの音源で鳴らします。$5、DRM なし。'
 		}
 	}
 } as const;

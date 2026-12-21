@@ -88,7 +88,8 @@
 		'/',
 		'/about/',
 		'/contact/',
-		'/media/'
+		'/media/',
+		'/artemis-voice/'
 	];
 
 	const hasJapaneseVersion = $derived(
