@@ -13,7 +13,7 @@
 	// Todos los textos de la página están más abajo, en "seo" y "t".
 
 	const CHECKOUT_URL: string = 'https://augustobloom.gumroad.com/l/artemisvoice';
-	const DEMO_YOUTUBE_ID: string = '';
+	const DEMO_YOUTUBE_ID: string = 'eX4JG083jjg';
 	const SUPPORT_EMAIL = 'augustobosco0@gmail.com';
 
 	import { onMount } from 'svelte';
@@ -42,7 +42,7 @@
 	const seo = {
 		title: 'Artemis Voice — VST3 Voice Leading Engine | Augusto Bosco',
 		description:
-			'Artemis Voice is a VST3 MIDI engine for Windows that writes four-voice SATB harmony around your melody, flags counterpoint errors in real time and plays through your own instruments. $5, no DRM.'
+			'Artemis Voice is a VST3 MIDI engine for Windows that writes four-voice SATB harmony around your melody, flags counterpoint errors in real time and plays through your own instruments. $15, no DRM.'
 	};
 
 	const t = {
@@ -61,7 +61,7 @@
 			title: 'Write four-voice harmony at the speed of thought.',
 			subtitle:
 				'Artemis Voice is a voice-leading engine for your DAW. Give it a melody and it writes the other three voices, checks all four for counterpoint errors while you edit, and plays the result through your own instruments.',
-			buy: 'Buy Artemis Voice — $5',
+			buy: 'Buy Artemis Voice — $15',
 			demo: 'Watch demo',
 			imageAlt:
 				'Artemis Voice in the Edit view: four colored voices in a piano roll, chord symbols above them and a parallel-fifths warning in red.',
@@ -87,7 +87,7 @@
 
 		video: {
 			title: 'See it work',
-			body: 'From a captured melody to a finished four-part texture, dragged into the DAW.',
+			body: 'One minute with Artemis Voice: four real voices, mistakes caught as you write, MIDI ready for your DAW.',
 			play: 'Play the demo video',
 			soon: 'Demo video coming soon',
 			soonDetail: 'Meanwhile, the screens below are the real plugin.',
@@ -202,7 +202,7 @@
 				},
 				{ label: 'Sounds', value: 'None included. Use your own virtual instruments' },
 				{ label: 'License', value: 'Perpetual, single payment, works offline' },
-				{ label: 'Price', value: '$5 USD' }
+				{ label: 'Price', value: '$15 USD' }
 			],
 			dawCaption: 'DAW compatibility',
 			dawHeaders: { daw: 'DAW', status: 'Routing', detail: 'How it works' },
@@ -271,8 +271,8 @@
 		final: {
 			title: 'Bring Artemis Voice into your next session.',
 			body: 'Four voices that follow the rules, under your hands, in the DAW you already use.',
-			buy: 'Buy Artemis Voice — $5',
-			facts: '$5 USD · Instant Download · No DRM',
+			buy: 'Buy Artemis Voice — $15',
+			facts: '$15 USD · Instant Download · No DRM',
 			supportLead: 'Questions or problems? Write to',
 			back: '← Back to portfolio',
 			trademark:
