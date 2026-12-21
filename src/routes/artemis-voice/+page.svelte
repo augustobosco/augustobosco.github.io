@@ -13,7 +13,7 @@
 	// Todos los textos de la página están más abajo, en "seo" y "t".
 
 	const CHECKOUT_URL: string = 'https://augustobloom.gumroad.com/l/artemisvoice';
-	const DEMO_YOUTUBE_ID: string = 'eX4JG083jjg';
+	const DEMO_YOUTUBE_ID: string = '66Y7bberlqc';
 	const SUPPORT_EMAIL = 'augustobosco0@gmail.com';
 
 	import { onMount } from 'svelte';
