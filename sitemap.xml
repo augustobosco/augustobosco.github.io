@@ -22,6 +22,10 @@
 		<loc>https://augustobosco.com/contact/</loc>
 	</url>
 
+	<url>
+		<loc>https://augustobosco.com/artemis-voice/</loc>
+	</url>
+
 
 	<!-- ====================================================== -->
 	<!-- JAPONÉS                                               -->
@@ -41,6 +45,10 @@
 
 	<url>
 		<loc>https://augustobosco.com/ja/contact/</loc>
+	</url>
+
+	<url>
+		<loc>https://augustobosco.com/ja/artemis-voice/</loc>
 	</url>
 
 </urlset>
