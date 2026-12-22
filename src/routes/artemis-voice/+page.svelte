@@ -10,6 +10,8 @@
 	// SUPPORT_EMAIL   → el email de soporte que aparece al final
 	//
 	// Las capturas se cargan desde static/artemis-voice/.
+	// Los videos de instalación (propios, sin YouTube) están en
+	// static/artemis-voice/setup/: install, nuendo y ableton (.mp4 + póster .webp).
 	// Todos los textos de la página están más abajo, en "seo" y "t".
 
 	const CHECKOUT_URL: string = 'https://augustobloom.gumroad.com/l/artemisvoice';
@@ -20,9 +22,11 @@
 	import StudioFrame from '$lib/artemis-voice/StudioFrame.svelte';
 	import VoiceLines from '$lib/artemis-voice/VoiceLines.svelte';
 	import Icon from '$lib/artemis-voice/Icon.svelte';
+	import SetupGuide from '$lib/artemis-voice/SetupGuide.svelte';
 	import { VOICE_COLORS } from '$lib/artemis-voice/voicing';
 
 	const IMAGE_FOLDER = '/artemis-voice';
+	const SETUP_FOLDER = '/artemis-voice/setup';
 	const ALERT_RED = '#ff4d5a';
 
 	// Sizes of the captures (keeps the layout steady while they load)
@@ -51,6 +55,7 @@
 			features: 'Features',
 			workflow: 'Workflow',
 			specs: 'Specs',
+			setup: 'Setup',
 			faq: 'FAQ',
 			portfolio: 'Back to portfolio',
 			portfolioShort: 'Portfolio' // lo que dice el botón en teléfonos
@@ -228,6 +233,79 @@
 			]
 		},
 
+		// Videos de instalación y configuración. En cada paso, "t" es el
+		// segundo del video donde empieza (marca la barra y la lista de pasos).
+		setup: {
+			title: 'How to install and set up',
+			intro:
+				'Install Artemis Voice on Windows, then connect it in Nuendo / Cubase or Ableton Live. Each step is listed under the video: click one to jump to it.',
+			player: {
+				tablist: 'Setup videos',
+				play: 'Play video',
+				pause: 'Pause video',
+				replay: 'Play again',
+				loading: 'Loading video',
+				fullscreen: 'Full screen',
+				exitFullscreen: 'Exit full screen',
+				seek: 'Video position',
+				steps: 'Steps in this video'
+			},
+			guides: [
+				{
+					id: 'install',
+					label: 'Installation (Windows)',
+					shortLabel: 'Install',
+					title: 'Video: installing Artemis Voice on Windows',
+					duration: 26.4,
+					steps: [
+						{ t: 0, text: 'Extract the zip you downloaded.' },
+						{ t: 7.3, text: 'Cut the Artemis Voice.vst3 folder.' },
+						{ t: 12.5, text: 'Go to C:\\Program Files\\Common Files\\VST3.' },
+						{ t: 18.1, text: 'Paste it there and confirm the administrator prompt.' },
+						{ t: 22.5, text: 'Done: Artemis Voice is installed.' }
+					],
+					note: 'There is no installer: the .vst3 folder is the whole plug-in. To remove it, delete that folder.'
+				},
+				{
+					id: 'nuendo',
+					label: 'Nuendo / Cubase Setup',
+					shortLabel: 'Nuendo / Cubase',
+					title: 'Video: setting up Artemis Voice in Nuendo',
+					duration: 61.9,
+					steps: [
+						{ t: 0, text: 'Add an instrument track with Artemis Voice.' },
+						{ t: 3.5, text: 'Keep All 4 voices and Ch 1–4, and turn Preview off.' },
+						{ t: 7.2, text: 'Set the capture mode to 4-Voice.' },
+						{ t: 11.5, text: 'Open the MixConsole and select your four instrument tracks.' },
+						{ t: 14.8, text: 'Hold Shift+Alt and set their input to Artemis Voice - MIDI Output.' },
+						{ t: 18.8, text: 'In the Inspector, set each track to its own channel: 1, 2, 3 and 4.' },
+						{ t: 31.9, text: 'Turn Monitor on for the four tracks and record-enable Artemis.' },
+						{ t: 36.3, text: 'Turn Capture on, press Play and play your chords.' },
+						{ t: 53.2, text: 'Stop. Artemis writes the four voices and flags any errors.' }
+					],
+					note: 'Channel 1 plays the soprano, 2 the alto, 3 the tenor and 4 the bass. Cubase works the same way.'
+				},
+				{
+					id: 'ableton',
+					label: 'Ableton Live Setup',
+					shortLabel: 'Ableton Live',
+					title: 'Video: setting up Artemis Voice in Ableton Live',
+					duration: 53.7,
+					steps: [
+						{ t: 0, text: 'Drag Artemis Voice onto a MIDI track.' },
+						{ t: 3.9, text: 'Keep All 4 voices, set Channels to All Ch 1 and turn Preview off.' },
+						{ t: 8.8, text: 'Set the capture mode to 4-Voice.' },
+						{ t: 14.4, text: 'Load your instrument on a second MIDI track.' },
+						{ t: 20.1, text: 'On that track, set MIDI From to 1-Artemis Voice, then Artemis Voice.' },
+						{ t: 24.1, text: 'Set its Monitor to In and arm the Artemis track.' },
+						{ t: 26.9, text: 'Turn Capture on, press Play and play your chords.' },
+						{ t: 44.1, text: 'Stop. Artemis writes the four voices and flags any errors.' }
+					],
+					note: 'Live merges a plug-in’s MIDI into one channel, so the four voices play that one instrument. If Artemis Voice is missing from the browser, turn on Use VST3 Plug-In System Folders in Live’s Plug-Ins settings.'
+				}
+			]
+		},
+
 		faq: {
 			title: 'Frequently asked questions',
 			items: [
@@ -255,7 +333,8 @@
 					question: 'How do I install Artemis Voice?',
 					answer: [
 						'Unzip the download and copy Artemis Voice.vst3 into C:\\Program Files\\Common Files\\VST3. There is no installer, and nothing else is added to your system.',
-						'Open your DAW and rescan your plug-ins if it does not appear (in Nuendo and Cubase: Studio → VST Plug-in Manager).'
+						'Open your DAW and rescan your plug-ins if it does not appear (in Nuendo and Cubase: Studio → VST Plug-in Manager).',
+						'Every step is also on video in How to install and set up, above.'
 					]
 				},
 				{
@@ -286,8 +365,17 @@
 		{ id: 'features', label: t.nav.features },
 		{ id: 'workflow', label: t.nav.workflow },
 		{ id: 'specs', label: t.nav.specs },
+		{ id: 'setup', label: t.nav.setup },
 		{ id: 'faq', label: t.nav.faq }
 	];
+
+	// Each setup video takes a voice color, like the feature blocks
+	const setupGuides = t.setup.guides.map((guide, i) => ({
+		...guide,
+		color: VOICE_COLORS[i],
+		src: `${SETUP_FOLDER}/${guide.id}.mp4`,
+		poster: `${SETUP_FOLDER}/${guide.id}.webp`
+	}));
 
 	const checkoutReady = CHECKOUT_URL !== '#' && CHECKOUT_URL !== '';
 	const hasVideo = DEMO_YOUTUBE_ID.trim() !== '';
@@ -322,7 +410,7 @@
 			{ rootMargin: '-45% 0px -50% 0px' }
 		);
 
-		for (const section of ['overview', 'features', 'workflow', 'specs', 'faq']) {
+		for (const section of ['overview', 'features', 'workflow', 'specs', 'setup', 'faq']) {
 			const element = document.getElementById(section);
 			if (element) observer.observe(element);
 		}
@@ -579,6 +667,18 @@
 					</tbody>
 				</table>
 			</div>
+		</section>
+
+		<!-- ======================================================== -->
+		<!-- INSTALACIÓN Y CONFIGURACIÓN (VIDEOS PROPIOS)            -->
+		<!-- ======================================================== -->
+		<section id="setup" class="setup">
+			<div class="section-head">
+				<h2>{t.setup.title}</h2>
+				<p>{t.setup.intro}</p>
+			</div>
+
+			<SetupGuide guides={setupGuides} labels={t.setup.player} />
 		</section>
 
 		<!-- ======================================================== -->
@@ -1352,6 +1452,15 @@
 
 	.status.single {
 		color: #d8dee6;
+	}
+
+	/* ======================================================== */
+	/* INSTALACIÓN Y CONFIGURACIÓN                              */
+	/* ======================================================== */
+
+	.setup {
+		padding-top: 6rem !important;
+		padding-bottom: 6rem !important;
 	}
 
 	/* ======================================================== */
