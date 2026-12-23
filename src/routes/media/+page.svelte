@@ -1,5 +1,7 @@
 <script lang="ts">
 	import Navbar from '$lib/navbar.svelte';
+	import { page } from '$app/state';
+	import { idiomaDe } from '$lib/idioma';
 
 	import img1 from '$lib/assets/media/1.png';
 	import img2 from '$lib/assets/media/2.png';
@@ -25,14 +27,20 @@
 	// TEXTOS DE ESTA PÁGINA
 	// ============================================================
 	// Para cambiar lo que dice la página, editá los textos de acá.
+	// Cada texto está dos veces: primero en inglés ("en") y más abajo
+	// en español ("es"). Si cambiás uno, acordate de cambiar el otro.
 	// "seo" es el título de la pestaña y la descripción que muestra Google.
-	const seo = {
-		title: 'Media | Augusto Bosco — Music for Animation',
-		description:
-			'Explore Augusto Bosco’s portfolio of original orchestral works, animation scoring, live orchestra projects, orchestration and sound redesign.'
-	};
 
-	const t = {
+	// ------------------------------------------------------------
+	// INGLÉS (las páginas de siempre)
+	// ------------------------------------------------------------
+	const en = {
+		seo: {
+			title: 'Media | Augusto Bosco — Music for Animation',
+			description:
+				'Explore Augusto Bosco’s portfolio of original orchestral works, animation scoring, live orchestra projects, orchestration and sound redesign.'
+		},
+
 		photoGallery: 'Photo Gallery',
 		originalWorks: 'Original Works',
 		projectInfo: 'Project Info',
@@ -99,8 +107,98 @@ I handled the composition, orchestration, mockup production, synchronization and
 
 The result represents a more intimate side of my orchestral writing and shows how I approach an existing dramatic scene by first identifying its emotional function and then building the music around that interpretation.`
 			}
-		}
+		},
+
+		videoPlayer: 'YouTube video player',
+		footerCredit: 'Website by Zokalyx'
 	};
+
+	// ------------------------------------------------------------
+	// ESPAÑOL (las mismas páginas en /es/)
+	// ------------------------------------------------------------
+	const es: typeof en = {
+		seo: {
+			title: 'Obras | Augusto Bosco — Música para animación',
+			description:
+				'El portfolio de Augusto Bosco: obras orquestales originales, música para animación, proyectos con orquesta en vivo, orquestación y rediseño sonoro.'
+		},
+
+		photoGallery: 'Galería de fotos',
+		originalWorks: 'Obras originales',
+		projectInfo: 'Información del proyecto',
+
+		galleryAlt: 'Galería',
+		enlargedPhotoAlt: 'Foto ampliada',
+
+		projects: {
+			luna: {
+				cardTitle: 'LA LUNA | VALS N.º 1',
+				modalTitle: 'LA LUNA | VALS N.º 1',
+
+				description: `Esta obra se estrenó en el Auditorio de la UCA como parte de un concierto orquestal en vivo, lo que me dio la oportunidad de llevar una pieza original por todo el proceso: desde la composición y la orquestación hasta la preparación de la partitura, los ensayos y el concierto.
+
+Preparar la música para un ensamble real exigió producir una partitura de director completa y las particellas de cada instrumento, trabajar con plazos fijos y después escuchar cómo la orquesta traducía esas decisiones en los ensayos. Poder comunicarme directamente con el director y los músicos me dio una comprensión mucho más clara de cómo se comporta la orquestación más allá del mockup.
+
+Esa experiencia dejó una huella duradera en mi forma de escribir. Las decisiones sobre balance, registro, articulación, dinámica y el rol de cada instrumento ya no son puramente teóricas para mí: se apoyan en haber escuchado mis propias orquestaciones interpretadas por un ensamble en vivo.`
+			},
+
+			howl: {
+				cardTitle: 'EL CASTILLO AMBULANTE | ORQUESTA EN VIVO',
+				modalTitle: 'EL CASTILLO AMBULANTE | ORQUESTA EN VIVO',
+				imageAlt: 'El castillo ambulante con orquesta en vivo',
+
+				description: `Este proyecto combina mi trabajo orquestal con una escena de El castillo ambulante y presenta la pieza como un ejercicio de música y sincronización para animación. La música se interpretó en vivo en el Auditorio de la UCA en 2023, con una partitura de director completa y las particellas preparadas para el ensamble.
+
+El proyecto me exigió pensar a la vez como compositor y como orquestador: dar forma al arco musical en torno a la imagen y, al mismo tiempo, asegurarme de que cada rol instrumental fuera práctico y tuviera sentido en la interpretación en vivo.
+
+La partitura tiene una clara influencia de la manera en que Joe Hisaishi narra con la orquesta, en particular de su uso del vals, y también toma de forma sutil elementos de otras tradiciones del vals que había estudiado. En lugar de seguir los cambios de estructura de la banda sonora original, elegí mantener un arco musical continuo a lo largo de toda la secuencia, para que la escena se desarrolle como un único gesto ininterrumpido.
+
+Trabajar en la composición, la orquestación, la sincronización, la preparación de la partitura y la interpretación en vivo hizo de este proyecto una parte importante de mi manera de abordar hoy la música para animación.`
+			},
+
+			dragons: {
+				cardTitle: 'DRAGONS | MÚSICA Y REDISEÑO SONORO',
+				modalTitle: 'PROYECTO DE MÚSICA PARA ANIMACIÓN',
+				imageAlt: 'Proyecto de música para Dragons',
+
+				description: `Este proyecto es una nueva banda sonora completa y un rediseño sonoro de la cinemática Dragons de Blizzard. Salvo los diálogos originales, reconstruí toda la experiencia sonora desde cero, con música original, efectos de sonido rediseñados y grabaciones de instrumentos en vivo.
+
+Para la música desarrollé identidades musicales contrastantes en torno a los dos personajes centrales, combinando la escritura orquestal con elementos inspirados en la estética musical japonesa y en la producción híbrida moderna. La música se escribió sobre un mapa de tempo muy variable, lo que le permitió seguir el ritmo, la acción y la estructura dramática de la cinemática sin perder un arco musical coherente.
+
+Desarrollé la orquestación y el mockup antes de grabar violines, violonchelos y quena en vivo, y combiné esas interpretaciones con el ensamble virtual más grande para sumarle una capa orgánica a la producción.
+
+Junto con la música, reconstruí el paisaje sonoro a partir de sonidos del juego editados, elementos diseñados a medida y librerías de sonido adicionales, equilibrando con cuidado la música, los diálogos y los efectos a lo largo de toda la secuencia.
+
+El proyecto reúne las distintas áreas de mi flujo de trabajo (composición, orquestación, producción de mockups, sincronización, grabación en vivo, diseño sonoro, edición y mezcla) en una producción audiovisual completa.
+
+Un agradecimiento especial a Gonzalo Naessens por sus aportes en algunas decisiones artísticas durante la mezcla.`
+			},
+
+			pocahontas: {
+				cardTitle: 'POCAHONTAS | MÚSICA Y REDISEÑO SONORO',
+				modalTitle: 'DISEÑO SONORO CINEMATOGRÁFICO',
+				imageAlt: 'Diseño sonoro de Pocahontas',
+
+				description: `Este proyecto es una nueva banda sonora original para el primer encuentro entre Pocahontas y John Smith, creada en 2024 como un ejercicio de narración orquestal centrada en los personajes.
+
+El desafío central fue decidir cómo interpretar un momento que ya tiene una identidad emocional muy fuerte. Mientras que la música original aborda la escena con más intimidad, elegí poner el acento en la sensación de descubrimiento y en la conexión emocional inmediata entre los personajes, para darle al primer encuentro un arco romántico más amplio.
+
+La composición se nutre de influencias orquestales y folclóricas, en particular de la Sinfonía n.º 9 de Dvořák y de elementos de la escritura temática de Joe Hisaishi. Esas referencias fueron un punto de partida para explorar el color, la melodía y la textura orquestal, mientras desarrollaba una identidad musical propia de mi interpretación de la escena.
+
+Me encargué de la composición, la orquestación, la producción del mockup, la sincronización y el diseño sonoro, y más adelante volví sobre el proyecto para pulir la edición y la producción final para el portfolio.
+
+El resultado muestra un lado más íntimo de mi escritura orquestal y cómo abordo una escena dramática existente: primero identifico su función emocional y después construyo la música en torno a esa interpretación.`
+			}
+		},
+
+		videoPlayer: 'Reproductor de video de YouTube',
+		footerCredit: 'Sitio web por Zokalyx'
+	};
+
+	// El idioma sale de la dirección: /es/... es español, el resto inglés.
+	const idioma = $derived(idiomaDe(page.url.pathname));
+	const t = $derived(idioma === 'es' ? es : en);
+	const seo = $derived(t.seo);
 
 	// Variables para los reproductores de la grilla (fachadas)
 	let ytHowl = $state(false);
@@ -311,7 +409,7 @@ The result represents a more intimate side of my orchestral writing and shows ho
 					<iframe
 						class="video"
 						src="https://www.youtube.com/embed/LOQVj4U3RDA?autoplay=1"
-						title="YouTube video player"
+						title={t.videoPlayer}
 						frameborder="0"
 						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
 						allowfullscreen
@@ -427,7 +525,7 @@ The result represents a more intimate side of my orchestral writing and shows ho
 					<iframe
 						class="video"
 						src="https://www.youtube.com/embed/jIgz_IhCmEY?autoplay=1"
-						title="YouTube video player"
+						title={t.videoPlayer}
 						frameborder="0"
 						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
 						allowfullscreen
@@ -480,7 +578,7 @@ The result represents a more intimate side of my orchestral writing and shows ho
 					<iframe 
 						class="video"
 						src="https://www.youtube.com/embed/nps4-HFdQBc?autoplay=1" 
-						title="YouTube video player" 
+						title={t.videoPlayer} 
 						frameborder="0" 
 						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
 						allowfullscreen
@@ -516,7 +614,7 @@ The result represents a more intimate side of my orchestral writing and shows ho
 	<!-- FOOTER -->
 	<div class="footer">
 		© 2026 Augusto Bosco <br>
-		Website by Zokalyx
+		{t.footerCredit}
 	</div>
 
 </div>

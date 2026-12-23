@@ -1,5 +1,7 @@
 <script lang="ts">
 	import Navbar from '$lib/navbar.svelte';
+	import { page } from '$app/state';
+	import { idiomaDe } from '$lib/idioma';
 	import { onMount } from 'svelte';
 	import HomeImage from '$lib/assets/homepage.jpg';
 	import img1 from '$lib/assets/media/1.png';
@@ -10,14 +12,20 @@
 	// TEXTOS DE ESTA PÁGINA
 	// ============================================================
 	// Para cambiar lo que dice la página, editá los textos de acá.
+	// Cada texto está dos veces: primero en inglés ("en") y más abajo
+	// en español ("es"). Si cambiás uno, acordate de cambiar el otro.
 	// "seo" es el título de la pestaña y la descripción que muestra Google.
-	const seo = {
-		title: 'Augusto Bosco | Composer & Orchestrator for Animation',
-		description:
-			'Composer, orchestrator and music producer specializing in orchestral and hybrid music for animation, film and interactive media. Available for international collaboration.'
-	};
 
-	const t = {
+	// ------------------------------------------------------------
+	// INGLÉS (las páginas de siempre)
+	// ------------------------------------------------------------
+	const en = {
+		seo: {
+			title: 'Augusto Bosco | Composer & Orchestrator for Animation',
+			description:
+				'Composer, orchestrator and music producer specializing in orchestral and hybrid music for animation, film and interactive media. Available for international collaboration.'
+		},
+
 		summary: [
 			`I’m a composer, orchestrator and music producer specializing in orchestral and hybrid music for animation, film and interactive media.`,
 
@@ -28,8 +36,42 @@
 			`I can work independently on complete scores or as part of a larger music team, providing additional music, orchestration, arrangements, mockups and production support when needed.`,
 
 			`I’m based in Argentina and available for international remote collaboration.`
-		]
+		],
+
+		volume: 'SoundCloud volume',
+		footerCredit: 'Website by Zokalyx'
 	};
+
+	// ------------------------------------------------------------
+	// ESPAÑOL (las mismas páginas en /es/)
+	// ------------------------------------------------------------
+	const es: typeof en = {
+		seo: {
+			title: 'Augusto Bosco | Compositor y orquestador para animación',
+			description:
+				'Compositor, orquestador y productor musical especializado en música orquestal e híbrida para animación, cine y medios interactivos. Disponible para colaboraciones internacionales.'
+		},
+
+		summary: [
+			`Soy compositor, orquestador y productor musical, especializado en música orquestal e híbrida para animación, cine y medios interactivos.`,
+
+			`Con una sólida formación en composición, orquestación y música para medios audiovisuales, mi trabajo combina esa base clásica con la producción musical moderna. Eso me permite llevar la música desde la idea inicial hasta la orquestación, la producción de mockups, la preparación de partituras, la grabación y la postproducción.`,
+
+			`También tuve la oportunidad de llevar mi propia música orquestal del estudio al escenario, trabajando directamente con directores y músicos durante ensayos y conciertos. Esa experiencia marcó mi forma de escribir y producir música, con la intención creativa y la realidad práctica de la interpretación siempre presentes.`,
+
+			`Puedo trabajar de forma independiente en bandas sonoras completas o como parte de un equipo musical más grande, aportando música adicional, orquestación, arreglos, mockups y apoyo de producción cuando haga falta.`,
+
+			`Vivo en Argentina y estoy disponible para colaboraciones internacionales a distancia.`
+		],
+
+		volume: 'Volumen de SoundCloud',
+		footerCredit: 'Sitio web por Zokalyx'
+	};
+
+	// El idioma sale de la dirección: /es/... es español, el resto inglés.
+	const idioma = $derived(idiomaDe(page.url.pathname));
+	const t = $derived(idioma === 'es' ? es : en);
+	const seo = $derived(t.seo);
 	
 	// Variable que controla si se hizo clic en la miniatura
 	let playReel = $state(false);
@@ -150,7 +192,7 @@
 				step="1"
 				value={volumen}
 				oninput={cambiarVolumen}
-				aria-label="SoundCloud volume"
+				aria-label={t.volume}
 			/>
 
 			<span class="numero-volumen">{volumen}%</span>
@@ -198,7 +240,7 @@ De esa manera te asegurás de tener el control total sobre la primera impresión
 	<!-- FOOTER -->
 	<div class="footer">
 		© 2026 Augusto Bosco <br>
-		Website by Zokalyx
+		{t.footerCredit}
 	</div>
 </section>
 

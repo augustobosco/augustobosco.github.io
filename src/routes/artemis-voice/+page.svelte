@@ -12,13 +12,16 @@
 	// Las capturas se cargan desde static/artemis-voice/.
 	// Los videos de instalación (propios, sin YouTube) están en
 	// static/artemis-voice/setup/: install, nuendo y ableton (.mp4 + póster .webp).
-	// Todos los textos de la página están más abajo, en "seo" y "t".
+	// Todos los textos de la página están más abajo, en inglés ("en") y en
+	// español ("es"): la versión en español es /es/artemis-voice/.
 
 	const CHECKOUT_URL: string = 'https://augustobloom.gumroad.com/l/artemisvoice';
 	const DEMO_YOUTUBE_ID: string = 'G404Dqv6Aws';
 	const SUPPORT_EMAIL = 'augustobosco0@gmail.com';
 
 	import { onMount } from 'svelte';
+	import { page } from '$app/state';
+	import { idiomaDe, enIdioma } from '$lib/idioma';
 	import StudioFrame from '$lib/artemis-voice/StudioFrame.svelte';
 	import VoiceLines from '$lib/artemis-voice/VoiceLines.svelte';
 	import Icon from '$lib/artemis-voice/Icon.svelte';
@@ -42,14 +45,21 @@
 	// TEXTOS DE ESTA PÁGINA
 	// ============================================================
 	// Para cambiar lo que dice la página, editá los textos de acá.
+	// Cada texto está dos veces: primero en inglés ("en") y más abajo
+	// en español ("es"). Si cambiás uno, acordate de cambiar el otro.
 	// "seo" es el título de la pestaña y la descripción que muestra Google.
-	const seo = {
-		title: 'Artemis Voice — VST3 Voice Leading Engine | Augusto Bosco',
-		description:
-			'Artemis Voice is a VST3 MIDI engine for Windows that writes four-voice SATB harmony around your melody, flags counterpoint errors in real time and plays through your own instruments. $15, no DRM.'
-	};
 
-	const t = {
+	// ------------------------------------------------------------
+	// INGLÉS (las páginas de siempre)
+	// ------------------------------------------------------------
+	const en = {
+		seo: {
+			title: 'Artemis Voice — VST3 Voice Leading Engine | Augusto Bosco',
+			description:
+				'Artemis Voice is a VST3 MIDI engine for Windows that writes four-voice SATB harmony around your melody, flags counterpoint errors in real time and plays through your own instruments. $15, no DRM.',
+			ogTitle: 'Artemis Voice — VST3 Voice Leading Engine'
+		},
+
 		nav: {
 			overview: 'Overview',
 			features: 'Features',
@@ -58,7 +68,9 @@
 			setup: 'Setup',
 			faq: 'FAQ',
 			portfolio: 'Back to portfolio',
-			portfolioShort: 'Portfolio' // lo que dice el botón en teléfonos
+			portfolioShort: 'Portfolio', // lo que dice el botón en teléfonos
+			otroIdioma: 'Español', // link a la misma página en español
+			otroIdiomaCorto: 'ES' // lo mismo, en teléfonos
 		},
 
 		hero: {
@@ -360,22 +372,353 @@
 		}
 	};
 
-	const sections = [
+	// ------------------------------------------------------------
+	// ESPAÑOL (las mismas páginas en /es/)
+	// ------------------------------------------------------------
+	const es: typeof en = {
+		seo: {
+			title: 'Artemis Voice — Plugin VST3 de conducción de voces | Augusto Bosco',
+			description:
+				'Artemis Voice es un motor MIDI VST3 para Windows que escribe armonía a cuatro voces (SATB) alrededor de tu melodía, marca errores de contrapunto en tiempo real y suena con tus propios instrumentos. USD 15, sin DRM.',
+			ogTitle: 'Artemis Voice — Motor VST3 de conducción de voces'
+		},
+
+		nav: {
+			overview: 'Inicio',
+			features: 'Funciones',
+			workflow: 'Resumen',
+			specs: 'Requisitos',
+			setup: 'Instalación',
+			faq: 'Preguntas',
+			portfolio: 'Volver al portfolio',
+			portfolioShort: 'Portfolio', // lo que dice el botón en teléfonos
+			otroIdioma: 'English', // link a la misma página en inglés
+			otroIdiomaCorto: 'EN' // lo mismo, en teléfonos
+		},
+
+		hero: {
+			badge: 'MOTOR MIDI VST3 · WINDOWS 64 BITS',
+			title: 'Escribe armonía a cuatro voces a la velocidad del pensamiento.',
+			subtitle:
+				'Artemis Voice es un motor de conducción de voces para tu DAW. Dale una melodía y Artemis escribe las otras tres voces, revisa las cuatro en busca de errores de contrapunto mientras editas y reproduce el resultado con tus propios instrumentos.',
+			buy: 'Comprar Artemis Voice — USD 15',
+			demo: 'Ver el tráiler',
+			imageAlt:
+				'Artemis Voice en la vista Edit: cuatro voces de colores en un piano roll, los cifrados de los acordes encima y un aviso de quintas paralelas en rojo.',
+			indicators: [
+				{
+					title: 'Contrapunto en tiempo real',
+					body: 'Paralelas, quintas ocultas y séptimas sin resolver, marcadas mientras escribes.'
+				},
+				{
+					title: 'SATB a 4 voces',
+					body: 'Soprano, contralto, tenor y bajo, cada una en su propio canal MIDI.'
+				},
+				{
+					title: 'Armonía en dos niveles',
+					body: 'Acordes estructurales y los acordes lineales que se mueven dentro de ellos.'
+				},
+				{
+					title: 'Sincronía nativa con el DAW',
+					body: 'Se sincroniza con el transporte, el tempo, el compás y los loops.'
+				}
+			]
+		},
+
+		video: {
+			title: 'Conoce Artemis Voice',
+			body: 'Un minuto con Artemis Voice: cuatro voces reales, errores detectados mientras escribes y MIDI listo para tu DAW.',
+			play: 'Reproducir el tráiler',
+			soon: 'Video de demostración muy pronto',
+			soonDetail: 'Mientras tanto, las pantallas de abajo son el plugin real.',
+			frameTitle: 'Tráiler de Artemis Voice'
+		},
+
+		featuresTitle: 'Un compañero de armonía que conoce las reglas',
+		featuresIntro:
+			'Artemis Voice escribe como un arreglador formado y corrige como un profesor exigente, y la última palabra sobre cada nota siempre es tuya.',
+
+		features: [
+			{
+				id: 'counterpoint',
+				title: 'Conducción de voces y contrapunto en tiempo real',
+				body: 'Artemis escucha a la vez a soprano, contralto, tenor y bajo. Las quintas y octavas paralelas, las quintas y octavas a las que se llega por salto, las séptimas que suben y las sensibles que bajan se marcan sobre las notas en cuanto aparecen, con una etiqueta que dice exactamente qué está mal.',
+				points: [
+					'Auto-Lead activado (S): mueve una nota y Artemis vuelve a distribuir las voces libres a su alrededor.',
+					'Auto-Lead desactivado: tú conduces cada voz. Artemis lee el acorde que formaste y marca los errores sin tocar ninguna nota.',
+					'Una guía tenue muestra las notas del acorde más cercanas, arriba y abajo, cuando una nota queda fuera de su acorde.'
+				],
+				image: 'counterpoint.png',
+				alt: 'La voz del bajo en foco, con una quinta paralela entre soprano y bajo marcada en rojo.',
+				badges: ['P5 · Quintas paralelas', 'Auto-Lead (S)']
+			},
+			{
+				id: 'harmony',
+				title: 'Armonía en dos niveles y modulaciones explícitas',
+				body: 'La armonía vive en dos pisos: acordes estructurales que sostienen un pasaje y acordes lineales anclados a notas sueltas de la melodía, que las siguen cuando editas.',
+				points: [
+					'Escribe un acorde como lo dirías, por ejemplo I, V6/5, V/V, bVI o N6, y elígelo de una lista filtrada para ese compás.',
+					'Las dominantes secundarias, los acordes prestados y las sextas aumentadas están todos en la lista, en la tonalidad de ese punto.',
+					'Artemis nunca adivina la tonalidad. Tú declaras cada modulación, y el acorde pivote muestra su doble función (I = IV).'
+				],
+				image: 'harmony.png',
+				alt: 'El buscador de acordes abierto sobre el carril de armonía, con V y las dominantes secundarias.',
+				badges: ['Pivote · I = IV', 'Escribe “V65” y pulsa Enter']
+			},
+			{
+				id: 'editing',
+				title: 'Edición al nivel de un DAW, en dos vistas',
+				body: 'Pasa de la vista Edit (piano roll) a la vista Arrange (una pista por voz) con una sola tecla, o lleva Artemis a pantalla completa.',
+				points: [
+					'Haz doble clic y arrastra para dibujar una nota con su duración. Un solo deshacer la quita.',
+					'Q cuantiza los ataques, W cuantiza las duraciones y E une las notas en legato.',
+					'Cada nota que escribes, seleccionas o mueves suena al instante con tus propias librerías.',
+					'Mantén R para avanzar paso a paso y escuchar todas las voces que suenan en cada ataque.'
+				],
+				image: 'arrange-view.png',
+				alt: 'La vista Arrange: soprano, contralto, tenor y bajo en cuatro pistas separadas, debajo de los carriles de acordes.',
+				badges: ['Edit ⇄ Arrange (Tab)', 'R · Paso a paso']
+			},
+			{
+				id: 'workflow-settings',
+				title: 'Hecho para tu forma de trabajar',
+				body: 'Haz que Artemis se vea y responda a tu manera, y así se queda en cada sesión.',
+				points: [
+					'Tres temas, Dark, Gray y Light, con un control de brillo que mantiene legibles el texto y las teclas.',
+					'Tus propios colores para la interfaz, el editor, la cuadrícula y cada una de las cuatro voces.',
+					'Todos los atajos de teclado se pueden reasignar, y la barra espaciadora siempre sigue siendo el play y el stop de tu DAW.'
+				],
+				image: 'settings.png',
+				alt: 'El panel Settings con colores predefinidos, un control de brillo y un selector de color.',
+				badges: ['Dark · Gray · Light', 'Atajos reasignables']
+			}
+		],
+
+		glance: {
+			title: 'De un vistazo',
+			cards: [
+				{
+					icon: 'midi',
+					title: 'Motor MIDI puro',
+					body: 'Hace sonar Kontakt, Opus, SINE o cualquier instrumento que ya tengas. No hay nada que descargar.'
+				},
+				{
+					icon: 'drag',
+					title: 'Arrastra y suelta en tu DAW',
+					body: 'Las cuatro voces, solo la armonía o una sola voz, directo a una pista como MIDI.'
+				},
+				{
+					icon: 'license',
+					title: 'Licencia perpetua, sin DRM',
+					body: 'Pagas una vez. Sin cuenta, sin activación, sin suscripción.'
+				},
+				{
+					icon: 'sync',
+					title: 'Sincronía nativa con el DAW',
+					body: 'Va a tiempo con el transporte, el tempo, el compás y los loops de tu DAW.'
+				},
+				{
+					icon: 'channels',
+					title: 'Cuatro voces, cuatro canales',
+					body: 'Ch 1–4 manda cada voz a su propio instrumento. All Ch 1 las mantiene en uno solo.'
+				},
+				{
+					icon: 'chip',
+					title: 'Ligero: C++ / JUCE 9',
+					body: 'Un VST3 nativo que no genera audio propio, así que casi no usa tu CPU.'
+				}
+			]
+		},
+
+		specs: {
+			title: 'Requisitos del sistema y compatibilidad',
+			systemCaption: 'Requisitos del sistema',
+			system: [
+				{ label: 'Sistema operativo', value: 'Windows 10 o Windows 11, 64 bits' },
+				{ label: 'Formato del plugin', value: 'Instrumento VST3 con salida MIDI' },
+				{
+					label: 'Descarga',
+					value: '.zip con Artemis Voice.vst3, listo para copiar en C:\\Program Files\\Common Files\\VST3'
+				},
+				{ label: 'Sonidos', value: 'No incluye. Usa tus propios instrumentos virtuales' },
+				{ label: 'Licencia', value: 'Perpetua, pago único, funciona sin conexión' },
+				{ label: 'Precio', value: 'USD 15' }
+			],
+			dawCaption: 'Compatibilidad con DAWs',
+			dawHeaders: { daw: 'DAW', status: 'Enrutamiento', detail: 'Cómo funciona' },
+			daws: [
+				{
+					name: 'Nuendo / Cubase',
+					status: 'Multicanal (Ch 1–4)',
+					detail:
+						'Probado. Cada voz va a su propio instrumento mediante pistas MIDI que toman la salida de Artemis. Captura, sincronía y arrastrar y soltar.'
+				},
+				{
+					name: 'Otros DAWs VST3',
+					status: 'Multicanal (Ch 1–4)',
+					detail:
+						'Compatible con los DAWs que admiten el enrutamiento MIDI multicanal desde un plugin VST3, como Reaper: cada voz puede tocar su propio instrumento.'
+				},
+				{
+					name: 'Ableton Live',
+					status: 'Un canal (All Ch 1)',
+					detail:
+						'Live junta el MIDI de un plugin en un solo canal, así que la reproducción usa All Ch 1. Arrastrar y soltar las cuatro voces funciona por completo.'
+				}
+			]
+		},
+
+		// Videos de instalación y configuración. En cada paso, "t" es el
+		// segundo del video donde empieza (marca la barra y la lista de pasos).
+		setup: {
+			title: 'Cómo instalarlo y configurarlo',
+			intro:
+				'Instala Artemis Voice en Windows y luego conéctalo en Nuendo / Cubase o en Ableton Live. Debajo de cada video están todos los pasos: haz clic en uno para saltar a ese momento.',
+			player: {
+				tablist: 'Videos de configuración',
+				play: 'Reproducir el video',
+				pause: 'Pausar el video',
+				replay: 'Volver a reproducir',
+				loading: 'Cargando el video',
+				fullscreen: 'Pantalla completa',
+				exitFullscreen: 'Salir de pantalla completa',
+				seek: 'Posición del video',
+				steps: 'Pasos de este video'
+			},
+			guides: [
+				{
+					id: 'install',
+					label: 'Instalación (Windows)',
+					shortLabel: 'Instalación',
+					title: 'Video: cómo instalar Artemis Voice en Windows',
+					duration: 26.4,
+					steps: [
+						{ t: 0, text: 'Extrae el zip que descargaste.' },
+						{ t: 7.3, text: 'Corta la carpeta Artemis Voice.vst3.' },
+						{ t: 12.5, text: 'Ve a C:\\Program Files\\Common Files\\VST3.' },
+						{ t: 18.1, text: 'Pégala ahí y confirma el aviso de administrador.' },
+						{ t: 22.5, text: 'Listo: Artemis Voice está instalado.' }
+					],
+					note: 'No hay instalador: la carpeta .vst3 es el plugin completo. Para quitarlo, borra esa carpeta.'
+				},
+				{
+					id: 'nuendo',
+					label: 'Configuración en Nuendo / Cubase',
+					shortLabel: 'Nuendo / Cubase',
+					title: 'Video: cómo configurar Artemis Voice en Nuendo',
+					duration: 61.9,
+					steps: [
+						{ t: 0, text: 'Agrega una pista de instrumento con Artemis Voice.' },
+						{ t: 3.5, text: 'Deja All 4 voices y Ch 1–4, y apaga Preview.' },
+						{ t: 7.2, text: 'Pon el modo de captura en 4-Voice.' },
+						{ t: 11.5, text: 'Abre la MixConsole y selecciona tus cuatro pistas de instrumento.' },
+						{ t: 14.8, text: 'Mantén Shift+Alt y pon su entrada en Artemis Voice - MIDI Output.' },
+						{ t: 18.8, text: 'En el Inspector, asigna a cada pista su propio canal: 1, 2, 3 y 4.' },
+						{ t: 31.9, text: 'Activa Monitor en las cuatro pistas y arma la grabación en Artemis.' },
+						{ t: 36.3, text: 'Activa Capture, pulsa Play y toca tus acordes.' },
+						{ t: 53.2, text: 'Pulsa Stop. Artemis escribe las cuatro voces y marca los errores que haya.' }
+					],
+					note: 'El canal 1 toca la soprano, el 2 la contralto, el 3 el tenor y el 4 el bajo. En Cubase funciona igual.'
+				},
+				{
+					id: 'ableton',
+					label: 'Configuración en Ableton Live',
+					shortLabel: 'Ableton Live',
+					title: 'Video: cómo configurar Artemis Voice en Ableton Live',
+					duration: 53.7,
+					steps: [
+						{ t: 0, text: 'Arrastra Artemis Voice a una pista MIDI.' },
+						{ t: 3.9, text: 'Deja All 4 voices, pon Channels en All Ch 1 y apaga Preview.' },
+						{ t: 8.8, text: 'Pon el modo de captura en 4-Voice.' },
+						{ t: 14.4, text: 'Carga tu instrumento en una segunda pista MIDI.' },
+						{ t: 20.1, text: 'En esa pista, pon MIDI From en 1-Artemis Voice y después en Artemis Voice.' },
+						{ t: 24.1, text: 'Pon su Monitor en In y arma la pista de Artemis.' },
+						{ t: 26.9, text: 'Activa Capture, pulsa Play y toca tus acordes.' },
+						{ t: 44.1, text: 'Pulsa Stop. Artemis escribe las cuatro voces y marca los errores que haya.' }
+					],
+					note: 'Live junta el MIDI de un plugin en un solo canal, así que las cuatro voces suenan con ese único instrumento. Si Artemis Voice no aparece en el navegador de Live, activa Use VST3 Plug-In System Folders en los ajustes de Plug-Ins.'
+				}
+			]
+		},
+
+		faq: {
+			title: 'Preguntas frecuentes',
+			items: [
+				{
+					question: '¿Artemis Voice incluye sonidos propios?',
+					answer: [
+						'No. Artemis Voice es un motor MIDI: escribe y reproduce MIDI, y el sonido lo ponen tus propios instrumentos virtuales, ya sea una librería de Kontakt, Opus, SINE, un piano o cualquier otro instrumento que reciba MIDI.',
+						'El plugin trae un tono de prueba simple, para que puedas escuchar una disposición de las voces antes de conectar nada.'
+					]
+				},
+				{
+					question: '¿Cómo funciona en Ableton Live y en Nuendo/Cubase?',
+					answer: [
+						'En Nuendo y Cubase, envía tu pista de melodía a Artemis para capturarla y después crea pistas MIDI que tomen la salida de Artemis. Con Ch 1–4, cada voz toca su propio instrumento.',
+						'Ableton Live junta el MIDI de un plugin en un solo canal, así que usa All Ch 1 para tocar la armonía con un instrumento. Para darle a cada voz su propio instrumento, arrastra voces sueltas, o las cuatro, a pistas MIDI separadas.'
+					]
+				},
+				{
+					question: '¿Tiene DRM en línea, límites de activación o suscripciones?',
+					answer: [
+						'No. Pagas una vez, y no hay cuenta, ni activación, ni verificación en línea. Artemis Voice funciona completamente sin conexión.'
+					]
+				},
+				{
+					question: '¿Cómo instalo Artemis Voice?',
+					answer: [
+						'Descomprime la descarga y copia Artemis Voice.vst3 en C:\\Program Files\\Common Files\\VST3. No hay instalador y no se agrega nada más a tu sistema.',
+						'Abre tu DAW y vuelve a escanear los plugins si no aparece (en Nuendo y Cubase: Studio → VST Plug-in Manager).',
+						'Todos los pasos están también en video, en Cómo instalarlo y configurarlo, más arriba.'
+					]
+				},
+				{
+					question: '¿Habrá actualizaciones o versión para macOS?',
+					answer: [
+						'Artemis Voice está en desarrollo activo, y las versiones nuevas se anuncian en esta página.',
+						'Hay una versión para macOS planeada, pero todavía no tiene fecha. Windows va primero.'
+					]
+				}
+			]
+		},
+
+		final: {
+			title: 'Lleva Artemis Voice a tu próxima sesión.',
+			body: 'Cuatro voces que siguen las reglas, bajo tu control, en el DAW que ya usas.',
+			buy: 'Comprar Artemis Voice — USD 15',
+			facts: 'USD 15 · Descarga inmediata · Sin DRM',
+			supportLead: '¿Preguntas o problemas? Escribe a',
+			back: '← Volver al portfolio',
+			trademark:
+				'VST es una marca registrada de Steinberg Media Technologies GmbH, registrada en Europa y otros países.',
+			copyright: '© 2026 Augusto Bosco'
+		}
+	};
+
+	// El idioma sale de la dirección: /es/... es español, el resto inglés.
+	const idioma = $derived(idiomaDe(page.url.pathname));
+	const t = $derived(idioma === 'es' ? es : en);
+	const seo = $derived(t.seo);
+	const otroIdioma = $derived(idioma === 'es' ? 'en' : 'es');
+
+	const sections = $derived([
 		{ id: 'overview', label: t.nav.overview },
 		{ id: 'features', label: t.nav.features },
 		{ id: 'workflow', label: t.nav.workflow },
 		{ id: 'specs', label: t.nav.specs },
 		{ id: 'setup', label: t.nav.setup },
 		{ id: 'faq', label: t.nav.faq }
-	];
+	]);
 
 	// Each setup video takes a voice color, like the feature blocks
-	const setupGuides = t.setup.guides.map((guide, i) => ({
+	const setupGuides = $derived(
+		t.setup.guides.map((guide, i) => ({
 		...guide,
 		color: VOICE_COLORS[i],
 		src: `${SETUP_FOLDER}/${guide.id}.mp4`,
 		poster: `${SETUP_FOLDER}/${guide.id}.webp`
-	}));
+		}))
+	);
 
 	const checkoutReady = CHECKOUT_URL !== '#' && CHECKOUT_URL !== '';
 	const hasVideo = DEMO_YOUTUBE_ID.trim() !== '';
@@ -428,7 +771,7 @@
 		rel="stylesheet"
 		href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap"
 	/>
-	<meta property="og:title" content="Artemis Voice — VST3 Voice Leading Engine" />
+	<meta property="og:title" content={seo.ogTitle} />
 	<meta property="og:type" content="product" />
 	<meta property="og:image" content="https://augustobosco.com/artemis-voice/hero-edit.png" />
 	<meta name="theme-color" content="#05070b" />
@@ -459,8 +802,20 @@
 				{/each}
 			</nav>
 
+			<!-- La misma página en el otro idioma -->
+			<a
+				class="lang-link"
+				href={enIdioma(page.url.pathname, otroIdioma)}
+				hreflang={otroIdioma}
+				lang={otroIdioma}
+				data-sveltekit-reload
+			>
+				<span class="label-long">{t.nav.otroIdioma}</span>
+				<span class="label-short">{t.nav.otroIdiomaCorto}</span>
+			</a>
+
 			<!-- Vuelve a la página principal del portfolio -->
-			<a class="portfolio-link" href="/">
+			<a class="portfolio-link" href={enIdioma('/', idioma)}>
 				<span class="label-long">{t.nav.portfolio}</span>
 				<span class="label-short">{t.nav.portfolioShort}</span>
 			</a>
@@ -728,7 +1083,7 @@
 			{t.final.supportLead}
 			<a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
 		</p>
-		<a class="ghost back-home" href="/">{t.final.back}</a>
+		<a class="ghost back-home" href={enIdioma('/', idioma)}>{t.final.back}</a>
 		<p class="fine">{t.final.trademark}</p>
 		<p class="fine">{t.final.copyright}</p>
 	</footer>
@@ -939,6 +1294,31 @@
 
 	.portfolio-link .label-short {
 		display: none;
+	}
+
+	/* Link chico al otro idioma, al lado de "Back to portfolio" */
+	.lang-link {
+		color: var(--silver);
+		font-size: 0.86rem;
+		text-decoration: none;
+		white-space: nowrap;
+		transition: color 0.2s;
+	}
+
+	.lang-link:hover {
+		color: var(--moonlight);
+	}
+
+	.lang-link .label-short {
+		display: none;
+	}
+
+	/* En computadora, una línea finita lo separa de las secciones */
+	@media (min-width: 901px) {
+		.lang-link {
+			padding-left: 1.5rem;
+			border-left: 1px solid var(--hairline);
+		}
 	}
 
 	.portfolio-link:hover {
@@ -1663,6 +2043,15 @@
 			margin-left: auto;
 		}
 
+		/* The language link stays next to the portfolio button */
+		.lang-link {
+			margin-left: auto;
+		}
+
+		.lang-link + .portfolio-link {
+			margin-left: 0;
+		}
+
 		/* The section links move to a second, scrollable row */
 		.anchors {
 			order: 4;
@@ -1753,6 +2142,18 @@
 		}
 
 		.portfolio-link .label-short {
+			display: inline;
+		}
+
+		.lang-link {
+			font-size: 0.74rem;
+		}
+
+		.lang-link .label-long {
+			display: none;
+		}
+
+		.lang-link .label-short {
 			display: inline;
 		}
 

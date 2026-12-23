@@ -1,5 +1,7 @@
 <script lang="ts">
 	import Navbar from '$lib/navbar.svelte';
+	import { page } from '$app/state';
+	import { idiomaDe } from '$lib/idioma';
 
 	import SoundWave from '$lib/assets/sound-wave-svgrepo-com.svg';
 	import MusicFile from '$lib/assets/music-file-paper-svgrepo-com.svg';
@@ -14,14 +16,20 @@
 	// TEXTOS DE ESTA PÁGINA
 	// ============================================================
 	// Para cambiar lo que dice la página, editá los textos de acá.
+	// Cada texto está dos veces: primero en inglés ("en") y más abajo
+	// en español ("es"). Si cambiás uno, acordate de cambiar el otro.
 	// "seo" es el título de la pestaña y la descripción que muestra Google.
-	const seo = {
-		title: 'About | Augusto Bosco — Composer & Orchestrator',
-		description:
-			'Learn about Augusto Bosco’s background in composition, orchestration, music production, live ensemble work and scoring for animation, film and interactive media.'
-	};
 
-	const t = {
+	// ------------------------------------------------------------
+	// INGLÉS (las páginas de siempre)
+	// ------------------------------------------------------------
+	const en = {
+		seo: {
+			title: 'About | Augusto Bosco — Composer & Orchestrator',
+			description:
+				'Learn about Augusto Bosco’s background in composition, orchestration, music production, live ensemble work and scoring for animation, film and interactive media.'
+		},
+
 		bio: [
 			`I’m a composer, orchestrator and music producer focused on music for animation, film and interactive media. I hold a Bachelor’s Degree in Cinematic Music from the Pontifical Catholic University of Argentina (UCA), where I studied composition, orchestration, harmony, film scoring and music production.`,
 
@@ -54,14 +62,70 @@
 				description:
 					'Additional music, creative and technical feedback, editing, stem preparation and production support for composers and creative teams, available on a per-cue, episode or complete-project basis.'
 			}
-		]
+		],
+
+		serviceAlts: ['film', 'music file', 'sound wave'],
+		picAlt: 'pic',
+		footerCredit: 'Website by Zokalyx'
 	};
+
+	// ------------------------------------------------------------
+	// ESPAÑOL (las mismas páginas en /es/)
+	// ------------------------------------------------------------
+	const es: typeof en = {
+		seo: {
+			title: 'Sobre mí | Augusto Bosco — Compositor y orquestador',
+			description:
+				'La formación y la experiencia de Augusto Bosco en composición, orquestación, producción musical, trabajo con ensambles en vivo y música para animación, cine y medios interactivos.'
+		},
+
+		bio: [
+			`Soy compositor, orquestador y productor musical, enfocado en música para animación, cine y medios interactivos. Me gradué como Licenciado en Música Cinematográfica en la Pontificia Universidad Católica Argentina (UCA), donde estudié composición, orquestación, armonía, música para cine y producción musical.`,
+
+			`Tuve la oportunidad de componer y orquestar obras originales que fueron ensayadas e interpretadas por ensambles en vivo. Eso me dio experiencia práctica para llevar la música más allá del mockup: preparar partituras de director y particellas, asistir a los ensayos, comunicarme con directores e intérpretes, y escuchar de primera mano cómo las decisiones musicales pasan del estudio a la interpretación en vivo.`,
+
+			`Esa experiencia se volvió una parte importante de mi manera de abordar hoy la música para imagen. Mi formación me permite recorrer todo el proceso musical: Composición → Orquestación → Producción de mockups → Preparación de partituras → Interpretación en vivo → Postproducción de audio.`,
+
+			`Mi enfoque combina una sólida base clásica con la producción musical moderna. Me adapto a la identidad y a la dirección creativa de cada proyecto, ya sea desarrollando una banda sonora desde su concepto musical inicial hasta la orquestación y la producción, o sumándome a un equipo musical existente para aportar música adicional, arreglos, orquestación, mockups, preparación de partituras y otras tareas de producción. Mi trabajo gira en torno a la narración musical. Me interesan especialmente la animación y los proyectos guiados por la historia, donde la música puede aportar directamente a los personajes, la atmósfera, el ritmo y la construcción del mundo. En lo estilístico, mi trabajo va desde la escritura orquestal tradicional hasta la producción híbrida moderna.`,
+
+			`Mis herramientas principales son Nuendo, Pro Tools, Ableton Live y Dorico, junto con herramientas profesionales de producción e instrumentos virtuales. También tengo experiencia en flujos de trabajo de audio interactivo con Wwise y FMOD.`,
+
+			`Hablo español e inglés, y actualmente estudio japonés (JLPT N4). Desde Argentina, estoy disponible para trabajar a distancia con compositores, directores, productores y equipos creativos de todo el mundo.`
+		],
+
+		servicesTitle: 'SERVICIOS',
+
+		services: [
+			{
+				title: 'Composición y bandas sonoras',
+				description:
+					'Música original orquestal e híbrida, desarrollada en torno a la narrativa, los personajes y la identidad visual de cada proyecto, desde el concepto inicial hasta la producción final y la entrega.'
+			},
+			{
+				title: 'Orquestación y mockups',
+				description:
+					'Orquestación, arreglos, preparación de partituras y mockups detallados para producción en vivo o virtual, a partir de mis propias composiciones o de material de otro compositor.'
+			},
+			{
+				title: 'Producción musical y apoyo adicional',
+				description:
+					'Música adicional, comentarios creativos y técnicos, edición, preparación de stems y apoyo de producción para compositores y equipos creativos, por cue, por episodio o por proyecto completo.'
+			}
+		],
+
+		serviceAlts: ['película', 'partitura', 'onda de sonido'],
+		picAlt: 'foto',
+		footerCredit: 'Sitio web por Zokalyx'
+	};
+
+	// El idioma sale de la dirección: /es/... es español, el resto inglés.
+	const idioma = $derived(idiomaDe(page.url.pathname));
+	const t = $derived(idioma === 'es' ? es : en);
+	const seo = $derived(t.seo);
 
 	// Íconos de las tres tarjetas de servicios.
 	// Se mantienen separados de los textos para no duplicar HTML/CSS.
 	const serviceIcons = [Film, MusicFile, SoundWave];
-
-	const serviceAlts = ['film', 'music file', 'sound wave'];
 </script>
 
 <svelte:head>
@@ -92,7 +156,7 @@
 			<div class="service">
 				<img
 					src={serviceIcons[index]}
-					alt={serviceAlts[index]}
+					alt={t.serviceAlts[index]}
 					class="svg"
 				/>
 
@@ -109,17 +173,17 @@
 	</div>
 
 	<div class="pics">
-		<img src={img1} alt="pic" />
-		<img src={img2} alt="pic" />
-		<img src={img3} alt="pic" />
-		<img src={img4} alt="pic" />
+		<img src={img1} alt={t.picAlt} />
+		<img src={img2} alt={t.picAlt} />
+		<img src={img3} alt={t.picAlt} />
+		<img src={img4} alt={t.picAlt} />
 	</div>
 </section>
 
 <!-- FOOTER -->
 <div class="footer">
 	© 2026 Augusto Bosco <br>
-	Website by Zokalyx
+	{t.footerCredit}
 </div>
 
 <style>

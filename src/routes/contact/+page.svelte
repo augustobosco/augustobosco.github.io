@@ -1,5 +1,7 @@
 <script lang="ts">
 	import Navbar from '$lib/navbar.svelte';
+	import { page } from '$app/state';
+	import { idiomaDe } from '$lib/idioma';
 
 	import Youtube from '$lib/assets/youtube.png';
 	import Patreon from '$lib/assets/patreon.png';
@@ -14,14 +16,20 @@
 	// TEXTOS DE ESTA PÁGINA
 	// ============================================================
 	// Para cambiar lo que dice la página, editá los textos de acá.
+	// Cada texto está dos veces: primero en inglés ("en") y más abajo
+	// en español ("es"). Si cambiás uno, acordate de cambiar el otro.
 	// "seo" es el título de la pestaña y la descripción que muestra Google.
-	const seo = {
-		title: 'Contact | Augusto Bosco — Composer & Orchestrator',
-		description:
-			'Contact Augusto Bosco for composition, orchestration, music production, additional music and international remote collaboration.'
-	};
 
-	const t = {
+	// ------------------------------------------------------------
+	// INGLÉS (las páginas de siempre)
+	// ------------------------------------------------------------
+	const en = {
+		seo: {
+			title: 'Contact | Augusto Bosco — Composer & Orchestrator',
+			description:
+				'Contact Augusto Bosco for composition, orchestration, music production, additional music and international remote collaboration.'
+		},
+
 		kicker: 'GET IN TOUCH',
 
 		title: 'Let’s create something together.',
@@ -57,8 +65,65 @@
 			sendAnother: 'SEND ANOTHER MESSAGE'
 		},
 
-		directEmail: 'OR EMAIL ME DIRECTLY'
+		directEmail: 'OR EMAIL ME DIRECTLY',
+
+		footerCredit: 'Website by Zokalyx'
 	};
+
+	// ------------------------------------------------------------
+	// ESPAÑOL (las mismas páginas en /es/)
+	// ------------------------------------------------------------
+	const es: typeof en = {
+		seo: {
+			title: 'Contacto | Augusto Bosco — Compositor y orquestador',
+			description:
+				'Escribe a Augusto Bosco para proyectos de composición, orquestación, producción musical, música adicional y colaboraciones internacionales a distancia.'
+		},
+
+		kicker: 'HABLEMOS',
+
+		title: 'Creemos algo juntos.',
+
+		description:
+			'¿Tienes un proyecto, una colaboración o una idea en mente? Envíame un mensaje y te responderé.',
+
+		form: {
+			nameLabel: 'NOMBRE',
+			namePlaceholder: 'Tu nombre',
+
+			emailLabel: 'EMAIL',
+			emailPlaceholder: 'tu@email.com',
+
+			messageLabel: 'MENSAJE',
+			messagePlaceholder: 'Cuéntame un poco sobre tu proyecto...',
+
+			note: 'Solo usaré tu email para responder tu mensaje.',
+
+			send: 'ENVIAR MENSAJE',
+			sending: 'ENVIANDO...',
+
+			error:
+				'Algo salió mal. Vuelve a intentarlo o escríbeme directamente al email de abajo.'
+		},
+
+		success: {
+			title: 'MENSAJE ENVIADO',
+
+			description:
+				'Gracias por escribir. Te responderé lo antes posible.',
+
+			sendAnother: 'ENVIAR OTRO MENSAJE'
+		},
+
+		directEmail: 'O ESCRÍBEME DIRECTAMENTE',
+
+		footerCredit: 'Sitio web por Zokalyx'
+	};
+
+	// El idioma sale de la dirección: /es/... es español, el resto inglés.
+	const idioma = $derived(idiomaDe(page.url.pathname));
+	const t = $derived(idioma === 'es' ? es : en);
+	const seo = $derived(t.seo);
 
 	// ============================================================
 	// ESTADO DEL FORMULARIO
@@ -328,7 +393,7 @@
 
 <div class="footer">
 	© 2026 Augusto Bosco <br />
-	Website by Zokalyx
+	{t.footerCredit}
 </div>
 
 

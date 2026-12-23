@@ -1,20 +1,51 @@
 <script>
+	import { page } from '$app/state';
+	import { idiomaDe, enIdioma } from '$lib/idioma';
+
 	// ============================================================
 	// BARRA SUPERIOR DEL SITIO
 	// ============================================================
-	// Los textos están escritos directamente abajo, en el HTML.
 	// "selected" marca la pestaña activa: 'about', 'contact',
 	// 'media' o 'artemis-voice'.
 	let { selected } = $props();
+
+	// ============================================================
+	// TEXTOS DE LA BARRA
+	// ============================================================
+	// "en" es la versión en inglés y "es" la versión en español.
+	// "otroIdioma" es el link chico de abajo a la derecha que lleva
+	// a la misma página en el otro idioma.
+	const textos = {
+		en: {
+			subtitle: 'MUSIC PRODUCER FOR VISUAL MEDIA',
+			about: 'ABOUT',
+			contact: 'CONTACT',
+			media: 'MEDIA',
+			artemis: 'ARTEMIS VOICE',
+			otroIdioma: 'Español'
+		},
+		es: {
+			subtitle: 'PRODUCTOR MUSICAL PARA MEDIOS VISUALES',
+			about: 'SOBRE MÍ',
+			contact: 'CONTACTO',
+			media: 'OBRAS',
+			artemis: 'ARTEMIS VOICE',
+			otroIdioma: 'English'
+		}
+	};
+
+	const idioma = $derived(idiomaDe(page.url.pathname));
+	const otro = $derived(idioma === 'es' ? 'en' : 'es');
+	const t = $derived(textos[idioma]);
 </script>
 
-<section class="navbar">
+<section class="navbar" class:es={idioma === 'es'}>
 
 	<!-- ======================================================== -->
 	<!-- NOMBRE                                                  -->
 	<!-- ======================================================== -->
 
-	<a href="/" class="title english-title">
+	<a href={enIdioma('/', idioma)} class="title english-title">
 		AUGUSTO BOSCO
 	</a>
 
@@ -23,7 +54,7 @@
 	<!-- ======================================================== -->
 
 	<h1 class="subtitle english-subtitle">
-		MUSIC PRODUCER FOR VISUAL MEDIA
+		{t.subtitle}
 	</h1>
 
 	<!-- ======================================================== -->
@@ -32,37 +63,51 @@
 
 	<div class="tabs english-tabs">
 		<a
-			href="/about/"
+			href={enIdioma('/about/', idioma)}
 			class="tab"
 			class:active={selected === 'about'}
 		>
-			ABOUT
+			{t.about}
 		</a>
 
 		<a
-			href="/contact/"
+			href={enIdioma('/contact/', idioma)}
 			class="tab"
 			class:active={selected === 'contact'}
 		>
-			CONTACT
+			{t.contact}
 		</a>
 
 		<a
-			href="/media/"
+			href={enIdioma('/media/', idioma)}
 			class="tab"
 			class:active={selected === 'media'}
 		>
-			MEDIA
+			{t.media}
 		</a>
 
 		<a
-			href="/artemis-voice/"
+			href={enIdioma('/artemis-voice/', idioma)}
 			class="tab tab-artemis"
 			class:active={selected === 'artemis-voice'}
 		>
-			ARTEMIS VOICE
+			{t.artemis}
 		</a>
 	</div>
+
+	<!-- ======================================================== -->
+	<!-- IDIOMA: LA MISMA PÁGINA EN EL OTRO IDIOMA               -->
+	<!-- ======================================================== -->
+
+	<a
+		href={enIdioma(page.url.pathname, otro)}
+		class="idioma"
+		hreflang={otro}
+		lang={otro}
+		data-sveltekit-reload
+	>
+		{t.otroIdioma}
+	</a>
 </section>
 
 <style>
@@ -210,6 +255,24 @@
 	}
 
 	/* ======================================================== */
+	/* IDIOMA (abajo a la derecha, chico y gris)               */
+	/* ======================================================== */
+
+	.idioma {
+		position: absolute;
+		right: 1.4rem;
+		bottom: 0.45rem;
+		font-size: 0.8rem;
+		letter-spacing: 0.06em;
+		color: grey;
+		transition: color 0.25s;
+	}
+
+	.idioma:hover {
+		color: white;
+	}
+
+	/* ======================================================== */
 	/* TELÉFONOS                                               */
 	/* ======================================================== */
 
@@ -286,6 +349,33 @@
 			justify-content: center;
 			font-size: 0.95rem;
 			letter-spacing: 0.16em;
+		}
+
+		/* ==================================================== */
+		/* ESPAÑOL - TELÉFONO                                 */
+		/* ==================================================== */
+		/*
+			Los textos en español son más largos: el subtítulo y
+			las pestañas se achican un poco para entrar en una línea.
+		*/
+
+		.es .subtitle.english-subtitle {
+			font-size: 0.78rem;
+			letter-spacing: 0.06em;
+		}
+
+		.es .tabs.english-tabs {
+			column-gap: 1.5rem;
+		}
+
+		/* ==================================================== */
+		/* IDIOMA - TELÉFONO                                  */
+		/* ==================================================== */
+
+		.idioma {
+			right: 0.9rem;
+			bottom: 0.6rem;
+			font-size: 0.75rem;
 		}
 	}
 </style>
