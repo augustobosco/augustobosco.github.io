@@ -11,7 +11,7 @@
 	//
 	// Las capturas se cargan desde static/artemis-voice/.
 	// Los videos de instalación (propios, sin YouTube) están en
-	// static/artemis-voice/setup/: install, nuendo y ableton (.mp4 + póster .webp).
+	// static/artemis-voice/setup/: install (.mp4 + póster .webp). Los de Nuendo y Ableton se quitaron (mostraban una versión vieja).
 	// Todos los textos de la página están más abajo, en inglés ("en") y en
 	// español ("es"): la versión en español es /es/artemis-voice/.
 
@@ -250,7 +250,7 @@
 		setup: {
 			title: 'How to install and set up',
 			intro:
-				'Install Artemis Voice on Windows, then connect it in Nuendo / Cubase or Ableton Live. Each step is listed under the video: click one to jump to it.',
+				'Install Artemis Voice on Windows. Each step is listed under the video: click one to jump to it.',
 			player: {
 				tablist: 'Setup videos',
 				play: 'Play video',
@@ -276,44 +276,7 @@
 						{ t: 18.1, text: 'Paste it there and confirm the administrator prompt.' },
 						{ t: 22.5, text: 'Done: Artemis Voice is installed.' }
 					],
-					note: 'There is no installer: the .vst3 folder is the whole plug-in. To remove it, delete that folder.'
-				},
-				{
-					id: 'nuendo',
-					label: 'Nuendo / Cubase Setup',
-					shortLabel: 'Nuendo / Cubase',
-					title: 'Video: setting up Artemis Voice in Nuendo',
-					duration: 61.9,
-					steps: [
-						{ t: 0, text: 'Add an instrument track with Artemis Voice.' },
-						{ t: 3.5, text: 'Keep All 4 voices and Ch 1–4, and turn Preview off.' },
-						{ t: 7.2, text: 'Set the capture mode to 4-Voice.' },
-						{ t: 11.5, text: 'Open the MixConsole and select your four instrument tracks.' },
-						{ t: 14.8, text: 'Hold Shift+Alt and set their input to Artemis Voice - MIDI Output.' },
-						{ t: 18.8, text: 'In the Inspector, set each track to its own channel: 1, 2, 3 and 4.' },
-						{ t: 31.9, text: 'Turn Monitor on for the four tracks and record-enable Artemis.' },
-						{ t: 36.3, text: 'Turn Capture on, press Play and play your chords.' },
-						{ t: 53.2, text: 'Stop. Artemis writes the four voices and flags any errors.' }
-					],
-					note: 'Channel 1 plays the soprano, 2 the alto, 3 the tenor and 4 the bass. Cubase works the same way.'
-				},
-				{
-					id: 'ableton',
-					label: 'Ableton Live Setup',
-					shortLabel: 'Ableton Live',
-					title: 'Video: setting up Artemis Voice in Ableton Live',
-					duration: 53.7,
-					steps: [
-						{ t: 0, text: 'Drag Artemis Voice onto a MIDI track.' },
-						{ t: 3.9, text: 'Keep All 4 voices, set Channels to All Ch 1 and turn Preview off.' },
-						{ t: 8.8, text: 'Set the capture mode to 4-Voice.' },
-						{ t: 14.4, text: 'Load your instrument on a second MIDI track.' },
-						{ t: 20.1, text: 'On that track, set MIDI From to 1-Artemis Voice, then Artemis Voice.' },
-						{ t: 24.1, text: 'Set its Monitor to In and arm the Artemis track.' },
-						{ t: 26.9, text: 'Turn Capture on, press Play and play your chords.' },
-						{ t: 44.1, text: 'Stop. Artemis writes the four voices and flags any errors.' }
-					],
-					note: 'Live merges a plug-in’s MIDI into one channel, so the four voices play that one instrument. If Artemis Voice is missing from the browser, turn on Use VST3 Plug-In System Folders in Live’s Plug-Ins settings.'
+					note: 'There is no installer: the .vst3 folder is the whole plug-in. The zip also has a shortcut, Drag Artemis Voice.vst3 here: drag the folder onto it to do the same. To remove it, delete that folder.'
 				}
 			]
 		},
@@ -573,7 +536,7 @@
 		setup: {
 			title: 'Cómo instalarlo y configurarlo',
 			intro:
-				'Instala Artemis Voice en Windows y luego conéctalo en Nuendo / Cubase o en Ableton Live. Debajo de cada video están todos los pasos: haz clic en uno para saltar a ese momento.',
+				'Instala Artemis Voice en Windows. Debajo del video están todos los pasos: haz clic en uno para saltar a ese momento.',
 			player: {
 				tablist: 'Videos de configuración',
 				play: 'Reproducir el video',
@@ -599,44 +562,7 @@
 						{ t: 18.1, text: 'Pégala ahí y confirma el aviso de administrador.' },
 						{ t: 22.5, text: 'Listo: Artemis Voice está instalado.' }
 					],
-					note: 'No hay instalador: la carpeta .vst3 es el plugin completo. Para quitarlo, borra esa carpeta.'
-				},
-				{
-					id: 'nuendo',
-					label: 'Configuración en Nuendo / Cubase',
-					shortLabel: 'Nuendo / Cubase',
-					title: 'Video: cómo configurar Artemis Voice en Nuendo',
-					duration: 61.9,
-					steps: [
-						{ t: 0, text: 'Agrega una pista de instrumento con Artemis Voice.' },
-						{ t: 3.5, text: 'Deja All 4 voices y Ch 1–4, y apaga Preview.' },
-						{ t: 7.2, text: 'Pon el modo de captura en 4-Voice.' },
-						{ t: 11.5, text: 'Abre la MixConsole y selecciona tus cuatro pistas de instrumento.' },
-						{ t: 14.8, text: 'Mantén Shift+Alt y pon su entrada en Artemis Voice - MIDI Output.' },
-						{ t: 18.8, text: 'En el Inspector, asigna a cada pista su propio canal: 1, 2, 3 y 4.' },
-						{ t: 31.9, text: 'Activa Monitor en las cuatro pistas y arma la grabación en Artemis.' },
-						{ t: 36.3, text: 'Activa Capture, pulsa Play y toca tus acordes.' },
-						{ t: 53.2, text: 'Pulsa Stop. Artemis escribe las cuatro voces y marca los errores que haya.' }
-					],
-					note: 'El canal 1 toca la soprano, el 2 la contralto, el 3 el tenor y el 4 el bajo. En Cubase funciona igual.'
-				},
-				{
-					id: 'ableton',
-					label: 'Configuración en Ableton Live',
-					shortLabel: 'Ableton Live',
-					title: 'Video: cómo configurar Artemis Voice en Ableton Live',
-					duration: 53.7,
-					steps: [
-						{ t: 0, text: 'Arrastra Artemis Voice a una pista MIDI.' },
-						{ t: 3.9, text: 'Deja All 4 voices, pon Channels en All Ch 1 y apaga Preview.' },
-						{ t: 8.8, text: 'Pon el modo de captura en 4-Voice.' },
-						{ t: 14.4, text: 'Carga tu instrumento en una segunda pista MIDI.' },
-						{ t: 20.1, text: 'En esa pista, pon MIDI From en 1-Artemis Voice y después en Artemis Voice.' },
-						{ t: 24.1, text: 'Pon su Monitor en In y arma la pista de Artemis.' },
-						{ t: 26.9, text: 'Activa Capture, pulsa Play y toca tus acordes.' },
-						{ t: 44.1, text: 'Pulsa Stop. Artemis escribe las cuatro voces y marca los errores que haya.' }
-					],
-					note: 'Live junta el MIDI de un plugin en un solo canal, así que las cuatro voces suenan con ese único instrumento. Si Artemis Voice no aparece en el navegador de Live, activa Use VST3 Plug-In System Folders en los ajustes de Plug-Ins.'
+					note: 'No hay instalador: la carpeta .vst3 es el plugin completo. El zip también trae un acceso directo, Drag Artemis Voice.vst3 here: arrastra la carpeta encima y hace lo mismo. Para quitarlo, borra esa carpeta.'
 				}
 			]
 		},
