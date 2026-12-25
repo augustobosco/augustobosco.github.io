@@ -8,6 +8,9 @@
 	// DEMO_YOUTUBE_ID → el ID del video de YouTube
 	//                   (en https://www.youtube.com/watch?v=ABC123xyz es ABC123xyz)
 	// SUPPORT_EMAIL   → el email de soporte que aparece al final
+	// DEMO_URL        → la descarga de la demo (botón de arriba). Es el mismo zip que se vende: sin licencia,
+	//                   Artemis funciona como demo. Con cada versión nueva, poné el zip en
+	//                   static/artemis-voice/download/ con el nombre Artemis-Voice-Windows-VST3.zip
 	//
 	// Las capturas se cargan desde static/artemis-voice/.
 	// Los videos de instalación (propios, sin YouTube) están en
@@ -18,6 +21,7 @@
 	const CHECKOUT_URL: string = 'https://augustobloom.gumroad.com/l/artemisvoice';
 	const DEMO_YOUTUBE_ID: string = 'G404Dqv6Aws';
 	const SUPPORT_EMAIL = 'augustobosco0@gmail.com';
+	const DEMO_URL: string = '/artemis-voice/download/Artemis-Voice-Windows-VST3.zip';
 
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -56,7 +60,7 @@
 		seo: {
 			title: 'Artemis Voice — VST3 Voice Leading Engine | Augusto Bosco',
 			description:
-				'Artemis Voice is a VST3 MIDI engine for Windows that writes four-voice SATB harmony around your melody, flags counterpoint errors in real time and plays through your own instruments. $15, no DRM.',
+				'Artemis Voice is a VST3 MIDI engine for Windows that writes four-voice SATB harmony around your melody, flags counterpoint errors in real time and plays through your own instruments. $25, free demo.',
 			ogTitle: 'Artemis Voice — VST3 Voice Leading Engine'
 		},
 
@@ -78,8 +82,9 @@
 			title: 'Write four-voice harmony at the speed of thought.',
 			subtitle:
 				'Artemis Voice is a voice-leading engine for your DAW. Give it a melody and it writes the other three voices, checks all four for counterpoint errors while you edit, and plays the result through your own instruments.',
-			buy: 'Buy Artemis Voice — $15',
-			demo: 'Watch the trailer',
+			buy: 'Buy Artemis Voice — $25',
+			demo: 'Download the free demo',
+			demoNote: 'Free demo for Windows (VST3). A license unlocks MIDI out, the orchestrator and everything else.',
 			imageAlt:
 				'Artemis Voice in the Edit view: four colored voices in a piano roll, chord symbols above them and a parallel-fifths warning in red.',
 			indicators: [
@@ -186,8 +191,8 @@
 				},
 				{
 					icon: 'license',
-					title: 'Perpetual license, no DRM',
-					body: 'Pay once. No account, no activation, no subscription.'
+					title: 'Perpetual license',
+					body: 'Pay once: no subscription, no account. Activate it once on up to two computers, then it works offline.'
 				},
 				{
 					icon: 'sync',
@@ -219,7 +224,7 @@
 				},
 				{ label: 'Sounds', value: 'None included. Use your own virtual instruments' },
 				{ label: 'License', value: 'Perpetual, single payment, works offline' },
-				{ label: 'Price', value: '$15 USD' }
+				{ label: 'Price', value: '$25 USD' }
 			],
 			dawCaption: 'DAW compatibility',
 			dawHeaders: { daw: 'DAW', status: 'Routing', detail: 'How it works' },
@@ -299,9 +304,10 @@
 					]
 				},
 				{
-					question: 'Is there online DRM, activation limits, or subscriptions?',
+					question: 'Is there an account, an activation or a subscription?',
 					answer: [
-						'No. You pay once, and there is no account, no activation and no online check. Artemis Voice works completely offline.'
+						'No account and no subscription: you pay once. You activate Artemis Voice once on each computer, up to two per purchase, with the license key in your receipt. After that it never needs the internet.',
+						'Until it is activated it runs as a free demo, so you can try it first.'
 					]
 				},
 				{
@@ -325,8 +331,8 @@
 		final: {
 			title: 'Bring Artemis Voice into your next session.',
 			body: 'Four voices that follow the rules, under your hands, in the DAW you already use.',
-			buy: 'Buy Artemis Voice — $15',
-			facts: '$15 USD · Instant Download · No DRM',
+			buy: 'Buy Artemis Voice — $25',
+			facts: '$25 USD · Free demo · Works offline once activated',
 			supportLead: 'Questions or problems? Write to',
 			back: '← Back to portfolio',
 			trademark:
@@ -342,7 +348,7 @@
 		seo: {
 			title: 'Artemis Voice — Plugin VST3 de conducción de voces | Augusto Bosco',
 			description:
-				'Artemis Voice es un motor MIDI VST3 para Windows que escribe armonía a cuatro voces (SATB) alrededor de tu melodía, marca errores de contrapunto en tiempo real y suena con tus propios instrumentos. USD 15, sin DRM.',
+				'Artemis Voice es un motor MIDI VST3 para Windows que escribe armonía a cuatro voces (SATB) alrededor de tu melodía, marca errores de contrapunto en tiempo real y suena con tus propios instrumentos. USD 25, con demo gratis.',
 			ogTitle: 'Artemis Voice — Motor VST3 de conducción de voces'
 		},
 
@@ -364,8 +370,9 @@
 			title: 'Escribe armonía a cuatro voces a la velocidad del pensamiento.',
 			subtitle:
 				'Artemis Voice es un motor de conducción de voces para tu DAW. Dale una melodía y Artemis escribe las otras tres voces, revisa las cuatro en busca de errores de contrapunto mientras editas y reproduce el resultado con tus propios instrumentos.',
-			buy: 'Comprar Artemis Voice — USD 15',
-			demo: 'Ver el tráiler',
+			buy: 'Comprar Artemis Voice — USD 25',
+			demo: 'Descargar la demo gratis',
+			demoNote: 'Demo gratis para Windows (VST3). La licencia habilita la salida MIDI, el orquestador y todo lo demás.',
 			imageAlt:
 				'Artemis Voice en la vista Edit: cuatro voces de colores en un piano roll, los cifrados de los acordes encima y un aviso de quintas paralelas en rojo.',
 			indicators: [
@@ -472,8 +479,8 @@
 				},
 				{
 					icon: 'license',
-					title: 'Licencia perpetua, sin DRM',
-					body: 'Pagas una vez. Sin cuenta, sin activación, sin suscripción.'
+					title: 'Licencia perpetua',
+					body: 'Pagas una vez: sin suscripción, sin cuenta. Lo activas una vez en hasta dos computadoras y después funciona sin internet.'
 				},
 				{
 					icon: 'sync',
@@ -505,7 +512,7 @@
 				},
 				{ label: 'Sonidos', value: 'No incluye. Usa tus propios instrumentos virtuales' },
 				{ label: 'Licencia', value: 'Perpetua, pago único, funciona sin conexión' },
-				{ label: 'Precio', value: 'USD 15' }
+				{ label: 'Precio', value: 'USD 25' }
 			],
 			dawCaption: 'Compatibilidad con DAWs',
 			dawHeaders: { daw: 'DAW', status: 'Enrutamiento', detail: 'Cómo funciona' },
@@ -585,9 +592,10 @@
 					]
 				},
 				{
-					question: '¿Tiene DRM en línea, límites de activación o suscripciones?',
+					question: '¿Hace falta una cuenta, una activación o una suscripción?',
 					answer: [
-						'No. Pagas una vez, y no hay cuenta, ni activación, ni verificación en línea. Artemis Voice funciona completamente sin conexión.'
+						'Sin cuenta y sin suscripción: pagas una vez. Activas Artemis Voice una vez en cada computadora, hasta dos por compra, con la clave de licencia de tu recibo. Después no necesita internet nunca más.',
+						'Mientras no está activado funciona como demo gratis, así que puedes probarlo antes.'
 					]
 				},
 				{
@@ -611,8 +619,8 @@
 		final: {
 			title: 'Lleva Artemis Voice a tu próxima sesión.',
 			body: 'Cuatro voces que siguen las reglas, bajo tu control, en el DAW que ya usas.',
-			buy: 'Comprar Artemis Voice — USD 15',
-			facts: 'USD 15 · Descarga inmediata · Sin DRM',
+			buy: 'Comprar Artemis Voice — USD 25',
+			facts: 'USD 25 · Demo gratis · Funciona sin internet una vez activado',
 			supportLead: '¿Preguntas o problemas? Escribe a',
 			back: '← Volver al portfolio',
 			trademark:
@@ -764,14 +772,16 @@
 					<a class="buy buy-large" href={CHECKOUT_URL} rel={checkoutReady ? 'noopener' : undefined}>
 						{t.hero.buy}
 					</a>
-					<a class="ghost" href="#demo" onclick={(event) => goTo(event, 'demo')}>
+					<!-- La demo: un clic y se descarga el zip (sin licencia, Artemis funciona como demo) -->
+					<a class="ghost" href={DEMO_URL} download rel="external">
 						<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
 							<circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.4" />
-							<path d="M8 6.5v7l5.5-3.5z" fill="currentColor" />
+							<path d="M10 5.5v6.5M7 9.5l3 3 3-3M6.5 14.5h7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 						</svg>
 						{t.hero.demo}
 					</a>
 				</div>
+				<p class="demo-note">{t.hero.demoNote}</p>
 			</div>
 
 			<div class="hero-shot">
@@ -1370,6 +1380,15 @@
 		justify-content: center;
 		gap: 0.9rem;
 		margin-top: 2.4rem;
+	}
+
+	.demo-note {
+		margin: 1rem auto 0;
+		max-width: 34rem;
+		font-size: 0.86rem;
+		color: var(--moonlight);
+		opacity: 0.7;
+		text-align: center;
 	}
 
 	.hero-shot {
