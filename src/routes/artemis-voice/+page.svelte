@@ -12,7 +12,7 @@
 	//                   Artemis funciona como demo. Con cada versión nueva, poné el zip en
 	//                   static/artemis-voice/download/ con el nombre Artemis-Voice-Windows-VST3.zip
 	//
-	// Las capturas se cargan desde static/artemis-voice/.
+	// Las capturas se cargan desde static/artemis-voice/. Son de la v1.2 (orchestrator*.png: el modo orquestador).
 	// Los videos de instalación (propios, sin YouTube) están en
 	// static/artemis-voice/setup/: install (.mp4 + póster .webp). Los de Nuendo y Ableton se quitaron (mostraban una versión vieja).
 	// Todos los textos de la página están más abajo, en inglés ("en") y en
@@ -39,6 +39,9 @@
 	// Sizes of the captures (keeps the layout steady while they load)
 	const IMAGE_SIZES: Record<string, { width: number; height: number }> = {
 		'hero-edit.png': { width: 2640, height: 1500 },
+		'orchestrator.png': { width: 2640, height: 1500 },
+		'orchestrator-menu.png': { width: 2100, height: 1290 },
+		'orchestrator-dynamics.png': { width: 2100, height: 1290 },
 		'counterpoint.png': { width: 2100, height: 1290 },
 		'harmony.png': { width: 2100, height: 1290 },
 		'arrange-view.png': { width: 2400, height: 1410 },
@@ -58,10 +61,10 @@
 	// ------------------------------------------------------------
 	const en = {
 		seo: {
-			title: 'Artemis Voice — VST3 Voice Leading Engine | Augusto Bosco',
+			title: 'Artemis Voice — VST3 Voice Leading & Orchestration Engine | Augusto Bosco',
 			description:
-				'Artemis Voice is a VST3 MIDI engine for Windows that writes four-voice SATB harmony around your melody, flags counterpoint errors in real time and plays through your own instruments. $25, free demo.',
-			ogTitle: 'Artemis Voice — VST3 Voice Leading Engine'
+				'Artemis Voice is a VST3 instrument for Windows that writes four-voice harmony around your melody, flags counterpoint errors in real time, lets you orchestrate it note by note and plays it through Kontakt, SINE, HALion or any VST3 instrument loaded inside. $25, free demo.',
+			ogTitle: 'Artemis Voice — Voice Leading & Orchestration for your DAW'
 		},
 
 		nav: {
@@ -78,38 +81,38 @@
 		},
 
 		hero: {
-			badge: 'VST3 MIDI ENGINE · WINDOWS 64-BIT',
-			title: 'Write four-voice harmony at the speed of thought.',
+			badge: 'VST3 INSTRUMENT · WINDOWS 64-BIT',
+			title: 'From melody to orchestra, at the speed of thought.',
 			subtitle:
-				'Artemis Voice is a voice-leading engine for your DAW. Give it a melody and it writes the other three voices, checks all four for counterpoint errors while you edit, and plays the result through your own instruments.',
+				'Give Artemis Voice a melody: it writes the other three voices with real voice leading and flags counterpoint errors while you edit. Then orchestrate it note by note and hear it through Kontakt, SINE, HALion or any VST3 instrument loaded right inside the plugin.',
 			buy: 'Buy Artemis Voice — $25',
 			demo: 'Download the free demo',
-			demoNote: 'Free demo for Windows (VST3). A license unlocks MIDI out, the orchestrator and everything else.',
+			demoNote: 'Free demo for Windows (VST3). A license unlocks MIDI out, the orchestrator, instruments inside Artemis and everything else.',
 			imageAlt:
-				'Artemis Voice in the Edit view: four colored voices in a piano roll, chord symbols above them and a parallel-fifths warning in red.',
+				'Artemis Voice in orchestrator mode: horn and strings over a four-voice harmony, the cellos’ line moving from the bass to the tenor’s melody, chord symbols above and a dynamics lane from p to f below.',
 			indicators: [
 				{
 					title: 'Real-time counterpoint',
 					body: 'Parallels, hidden fifths and unresolved sevenths flagged as you write.'
 				},
 				{
-					title: '4-voice SATB',
-					body: 'Soprano, alto, tenor and bass, each on its own MIDI channel.'
-				},
-				{
 					title: 'Dual-tier harmony',
 					body: 'Structural chords, and the linear chords that move inside them.'
 				},
 				{
-					title: 'DAW-native sync',
-					body: 'Follows your transport, tempo, meter and loops.'
+					title: 'Orchestrator mode',
+					body: 'Up to 16 instruments, with lines that move freely between the voices.'
+				},
+				{
+					title: 'Your instruments inside',
+					body: 'Kontakt, SINE, HALion or any VST3 instrument, playing inside Artemis.'
 				}
 			]
 		},
 
 		video: {
 			title: 'Meet Artemis Voice',
-			body: 'One minute with Artemis Voice: four real voices, mistakes caught as you write, MIDI ready for your DAW.',
+			body: 'One minute with the voice-leading engine at the heart of Artemis Voice: four real voices, mistakes caught as you write, MIDI ready for your DAW.',
 			play: 'Play the trailer',
 			soon: 'Demo video coming soon',
 			soonDetail: 'Meanwhile, the screens below are the real plugin.',
@@ -118,7 +121,7 @@
 
 		featuresTitle: 'A harmony partner that knows the rules',
 		featuresIntro:
-			'Artemis Voice writes like a trained arranger and checks like a strict teacher, and you keep the last word on every note.',
+			'Artemis Voice writes like a trained arranger, checks like a strict teacher and lets you hear the result with your own orchestra. You keep the last word on every note.',
 
 		features: [
 			{
@@ -148,6 +151,33 @@
 				badges: ['Pivot · I = IV', 'Type “V65”, press Enter']
 			},
 			{
+				id: 'orchestrator',
+				title: 'Orchestrate it, note by note',
+				body: 'Tick Orchestrator and every note shows a small circle. Choose the instruments that play it, then carry each line on to later notes, across the voices: the cellos can leave the bass to take over the tenor’s melody while the double basses come in underneath. You sketch the orchestration on harmony that already follows the rules, and see at a glance the register each instrument moves in.',
+				points: [
+					'Strings, woodwinds and brass in score order, Flute 2 and divisi (Violins 1 div. a / b), a percussion track, and instruments of your own with any name.',
+					'Choose several notes with Ctrl + click and give them an instrument in two clicks. Notes that touch join into one line.',
+					'Each instrument plays on its own MIDI channel, up to 16, and Drag MIDI gives you one track per instrument.'
+				],
+				image: 'orchestrator-menu.png',
+				alt: 'The instrument menu open over a note in orchestrator mode: the instruments of the piece, and more to add in score order.',
+				badges: ['Up to 16 instruments', 'Lines across the voices']
+			},
+			{
+				id: 'instruments',
+				title: 'Your libraries inside Artemis',
+				body: 'Load Kontakt, SINE, HALion or any VST3 instrument right inside Artemis. Every voice or instrument plays on its own channel, with the dynamics you write, so you hear something very close to the final result without routing a single MIDI track.',
+				points: [
+					'One track is enough: the sound comes out of Artemis, and your DAW saves the instrument and its sounds with the project.',
+					'Dynamics per instrument, pp to ff with crescendos and diminuendos, sent as CC1 and as velocity.',
+					'16 stereo outputs: each output of Kontakt or HALion can go to its own mixer channel.',
+					'In Ableton Live too: inside Artemis, every instrument keeps its own channel.'
+				],
+				image: 'orchestrator-dynamics.png',
+				alt: 'The cellos chosen in orchestrator mode: their line moves from the bass to the tenor’s melody at bar 5, and the dynamics lane below rises from p to f.',
+				badges: ['p → f, as CC1 and velocity', 'Any VST3 instrument']
+			},
+			{
 				id: 'editing',
 				title: 'DAW-grade editing, two views',
 				body: 'Switch between the Edit view (piano roll) and the Arrange view (one track per voice) with a single key, or take Artemis to true full screen.',
@@ -155,6 +185,7 @@
 					'Double-click and drag to draw a note to its length. One undo takes it back.',
 					'Q quantizes onsets, W quantizes lengths, E joins notes legato.',
 					'Every note you write, click or move is heard at once through your own libraries.',
+					'Shift + click or Ctrl + click adds notes to the selection, as in any DAW.',
 					'Hold R to scrub step by step and hear every voice that sounds at each onset.'
 				],
 				image: 'arrange-view.png',
@@ -166,13 +197,13 @@
 				title: 'Built for your workflow',
 				body: 'Make Artemis look and respond the way you work, and it stays that way in every session.',
 				points: [
-					'Three themes, Dark, Gray and Light, with a brightness control that keeps text and keys readable.',
-					'Your own colors for the interface, the editor, the grid and each of the four voices.',
+					'Four themes, Artemis, Dark, Gray and Light, with a brightness control that keeps text and keys readable.',
+					'Your own colors for the interface, the four voices and every instrument of the orchestrator, and four text sizes.',
 					'Every keyboard shortcut can be remapped, and Space always stays your DAW’s play and stop.'
 				],
 				image: 'settings.png',
 				alt: 'The Settings panel with color presets, a brightness slider and a color picker.',
-				badges: ['Dark · Gray · Light', 'Remappable shortcuts']
+				badges: ['Artemis · Dark · Gray · Light', 'Remappable shortcuts']
 			}
 		],
 
@@ -181,13 +212,13 @@
 			cards: [
 				{
 					icon: 'midi',
-					title: 'Pure MIDI engine',
-					body: 'Drives Kontakt, Opus, SINE or any instrument you already own. Nothing to download.'
+					title: 'Plays your instruments',
+					body: 'Kontakt, SINE, HALion or any VST3 instrument inside Artemis, or the instruments in your DAW over MIDI.'
 				},
 				{
 					icon: 'drag',
 					title: 'Drag and drop to your DAW',
-					body: 'All four voices, the harmony only or a single voice, straight onto a track as MIDI.'
+					body: 'All four voices, a single voice or, in orchestrator mode, one track per instrument, straight into your DAW as MIDI.'
 				},
 				{
 					icon: 'license',
@@ -201,13 +232,13 @@
 				},
 				{
 					icon: 'channels',
-					title: 'Four voices, four channels',
-					body: 'Ch 1–4 sends each voice to its own instrument. All Ch 1 keeps them on one.'
+					title: 'Up to 16 instruments',
+					body: 'In orchestrator mode each instrument has its own MIDI channel. Ch 1–4 does the same for the four voices.'
 				},
 				{
 					icon: 'chip',
 					title: 'Lightweight C++ / JUCE 9',
-					body: 'A native VST3 that renders no audio of its own, so it barely touches your CPU.'
+					body: 'Native code that stays light on your CPU, so your libraries get the power.'
 				}
 			]
 		},
@@ -217,13 +248,15 @@
 			systemCaption: 'System requirements',
 			system: [
 				{ label: 'Operating system', value: 'Windows 10 or Windows 11, 64-bit' },
-				{ label: 'Plug-in format', value: 'VST3 instrument with MIDI output' },
+				{ label: 'Plug-in format', value: 'VST3 instrument with MIDI output and 16 stereo audio outputs' },
+				{ label: 'Instruments inside', value: 'Any VST3 instrument on your computer (Kontakt, HALion, SINE, Opus...)' },
 				{
 					label: 'Download',
 					value: '.zip with Artemis Voice.vst3, ready to copy into C:\\Program Files\\Common Files\\VST3'
 				},
-				{ label: 'Sounds', value: 'None included. Use your own virtual instruments' },
-				{ label: 'License', value: 'Perpetual, single payment, works offline' },
+				{ label: 'Sounds', value: 'A preview sound for listening while you work. For the real sound, your own virtual instruments' },
+				{ label: 'License', value: 'Perpetual, single payment. Activate once on up to two computers, then it works offline' },
+				{ label: 'Demo', value: 'Free: write, capture, harmonize and listen. MIDI out, the orchestrator and instruments inside come with the license' },
 				{ label: 'Price', value: '$25 USD' }
 			],
 			dawCaption: 'DAW compatibility',
@@ -231,21 +264,21 @@
 			daws: [
 				{
 					name: 'Nuendo / Cubase',
-					status: 'Multichannel (Ch 1–4)',
+					status: 'Multichannel',
 					detail:
-						'Tested. Each voice to its own instrument through MIDI tracks set to Artemis’ output. Capture, sync and drag and drop.'
-				},
-				{
-					name: 'Other VST3 DAWs',
-					status: 'Multichannel (Ch 1–4)',
-					detail:
-						'Compatible with DAWs that support multichannel MIDI routing from a VST3 plug-in, such as Reaper: each voice can play its own instrument.'
+						'Tested. Load your instrument inside Artemis, or send each voice or instrument to its own instrument through MIDI tracks set to Artemis’ output. Activate Outputs gives you the 16 stereo outputs. Capture, sync and drag and drop.'
 				},
 				{
 					name: 'Ableton Live',
-					status: 'One channel (All Ch 1)',
+					status: 'Multichannel inside Artemis',
 					detail:
-						'Live merges a plug-in’s MIDI into a single channel, so playback uses All Ch 1. Drag and drop of all four voices works in full.'
+						'Tested. Live merges a plug-in’s MIDI output into one channel, so load your instrument inside Artemis: there every voice or instrument keeps its own channel. Drag and drop works in full.'
+				},
+				{
+					name: 'Other VST3 DAWs',
+					status: 'Multichannel inside Artemis',
+					detail:
+						'Any DAW that loads VST3 instruments can play Artemis with an instrument inside it. Sending its MIDI to other tracks on several channels depends on the DAW (Reaper supports it).'
 				}
 			]
 		},
@@ -292,15 +325,29 @@
 				{
 					question: 'Does Artemis Voice include built-in sounds?',
 					answer: [
-						'No. Artemis Voice is a MIDI engine: it writes and plays MIDI, and your own virtual instruments make the sound, whether that is a Kontakt library, Opus, SINE, a piano or anything else that takes MIDI.',
-						'A simple preview tone is built in, so you can check a voicing before you route anything.'
+						'It has a simple preview sound, so you can hear a voicing before you set anything up.',
+						'For the real sound, load your own VST3 instrument inside Artemis (Kontakt, SINE, HALion, Opus or any other), or send Artemis’ MIDI to the instruments in your DAW.'
+					]
+				},
+				{
+					question: 'Which instruments can I load inside Artemis?',
+					answer: [
+						'Any VST3 instrument in your VST3 folder. Choose it from the instrument button and pick its sounds in its own window (in Kontakt, one instrument per MIDI channel). Your DAW saves it in the project with its sounds.',
+						'NotePerformer only runs inside Sibelius, Dorico and Finale, so it cannot be loaded here.'
+					]
+				},
+				{
+					question: 'What can I do in orchestrator mode?',
+					answer: [
+						'Give each note the instruments that play it and build each instrument’s line across the voices: up to 16 instruments in score order, with divisi, a percussion track and instruments you name yourself.',
+						'Each instrument plays on its own MIDI channel with its own dynamics (pp to ff, crescendos and diminuendos), and Drag MIDI exports one track per instrument. Untick the box and Artemis is back to the four voices; your orchestration is kept.'
 					]
 				},
 				{
 					question: 'How does it work with Ableton Live vs. Nuendo/Cubase?',
 					answer: [
-						'In Nuendo and Cubase, send your melody track to Artemis to capture it, then create MIDI tracks that take Artemis’ output. With Ch 1–4, each voice plays its own instrument.',
-						'Ableton Live merges a plug-in’s MIDI into one channel, so use All Ch 1 to play the harmony through one instrument. To give each voice its own instrument, drag single voices, or all four, onto separate MIDI tracks.'
+						'In both, the simplest way is to load your instrument inside Artemis: one track, and every voice or instrument on its own channel. To capture a melody, send your melody track to Artemis.',
+						'In Nuendo and Cubase you can also create MIDI tracks that take Artemis’ output (Ch 1–4, or one channel per instrument in orchestrator mode). Ableton Live merges a plug-in’s MIDI into one channel, so outside Artemis use All Ch 1, or drag single voices or instruments onto separate MIDI tracks.'
 					]
 				},
 				{
@@ -321,7 +368,7 @@
 				{
 					question: 'Will there be updates / macOS support?',
 					answer: [
-						'Artemis Voice is in active development, and new versions are announced on this page.',
+						'Artemis Voice is in active development. When a new version is out, a dot appears on Artemis’ menu and buyers download it from their Gumroad library, keeping their activation.',
 						'A macOS version is planned but has no date yet. Windows comes first.'
 					]
 				}
@@ -330,13 +377,13 @@
 
 		final: {
 			title: 'Bring Artemis Voice into your next session.',
-			body: 'Four voices that follow the rules, under your hands, in the DAW you already use.',
+			body: 'Four voices that follow the rules and an orchestra to try them on, in the DAW you already use.',
 			buy: 'Buy Artemis Voice — $25',
 			facts: '$25 USD · Free demo · Works offline once activated',
 			supportLead: 'Questions or problems? Write to',
 			back: '← Back to portfolio',
 			trademark:
-				'VST is a trademark of Steinberg Media Technologies GmbH, registered in Europe and other countries.',
+				'VST is a trademark of Steinberg Media Technologies GmbH, registered in Europe and other countries. Kontakt, HALion, SINE, Opus and other product names are trademarks of their respective owners, used here only to describe compatibility.',
 			copyright: '© 2026 Augusto Bosco'
 		}
 	};
@@ -346,10 +393,10 @@
 	// ------------------------------------------------------------
 	const es: typeof en = {
 		seo: {
-			title: 'Artemis Voice — Plugin VST3 de conducción de voces | Augusto Bosco',
+			title: 'Artemis Voice — Plugin VST3 de conducción de voces y orquestación | Augusto Bosco',
 			description:
-				'Artemis Voice es un motor MIDI VST3 para Windows que escribe armonía a cuatro voces (SATB) alrededor de tu melodía, marca errores de contrapunto en tiempo real y suena con tus propios instrumentos. USD 25, con demo gratis.',
-			ogTitle: 'Artemis Voice — Motor VST3 de conducción de voces'
+				'Artemis Voice es un instrumento VST3 para Windows que escribe armonía a cuatro voces alrededor de tu melodía, marca los errores de contrapunto en tiempo real, te deja orquestarla nota por nota y la hace sonar con Kontakt, SINE, HALion o cualquier instrumento VST3 cargado dentro. USD 25, con demo gratis.',
+			ogTitle: 'Artemis Voice — Conducción de voces y orquestación para tu DAW'
 		},
 
 		nav: {
@@ -366,38 +413,38 @@
 		},
 
 		hero: {
-			badge: 'MOTOR MIDI VST3 · WINDOWS 64 BITS',
-			title: 'Escribe armonía a cuatro voces a la velocidad del pensamiento.',
+			badge: 'INSTRUMENTO VST3 · WINDOWS 64 BITS',
+			title: 'De la melodía a la orquesta, a la velocidad del pensamiento.',
 			subtitle:
-				'Artemis Voice es un motor de conducción de voces para tu DAW. Dale una melodía y Artemis escribe las otras tres voces, revisa las cuatro en busca de errores de contrapunto mientras editas y reproduce el resultado con tus propios instrumentos.',
+				'Dale una melodía a Artemis Voice: escribe las otras tres voces con conducción real y marca los errores de contrapunto mientras editas. Después orquéstala nota por nota y escúchala con Kontakt, SINE, HALion o cualquier instrumento VST3 cargado dentro del plugin.',
 			buy: 'Comprar Artemis Voice — USD 25',
 			demo: 'Descargar la demo gratis',
-			demoNote: 'Demo gratis para Windows (VST3). La licencia habilita la salida MIDI, el orquestador y todo lo demás.',
+			demoNote: 'Demo gratis para Windows (VST3). La licencia habilita la salida MIDI, el orquestador, los instrumentos dentro de Artemis y todo lo demás.',
 			imageAlt:
-				'Artemis Voice en la vista Edit: cuatro voces de colores en un piano roll, los cifrados de los acordes encima y un aviso de quintas paralelas en rojo.',
+				'Artemis Voice en modo orquestador: corno y cuerdas sobre una armonía a cuatro voces, la línea de los chelos pasando del bajo a la melodía del tenor, los cifrados encima y una pista de dinámicas de p a f debajo.',
 			indicators: [
 				{
 					title: 'Contrapunto en tiempo real',
 					body: 'Paralelas, quintas ocultas y séptimas sin resolver, marcadas mientras escribes.'
 				},
 				{
-					title: 'SATB a 4 voces',
-					body: 'Soprano, contralto, tenor y bajo, cada una en su propio canal MIDI.'
-				},
-				{
 					title: 'Armonía en dos niveles',
 					body: 'Acordes estructurales y los acordes lineales que se mueven dentro de ellos.'
 				},
 				{
-					title: 'Sincronía nativa con el DAW',
-					body: 'Se sincroniza con el transporte, el tempo, el compás y los loops.'
+					title: 'Modo orquestador',
+					body: 'Hasta 16 instrumentos, con líneas que pasan libremente de una voz a otra.'
+				},
+				{
+					title: 'Tus instrumentos adentro',
+					body: 'Kontakt, SINE, HALion o cualquier instrumento VST3, sonando dentro de Artemis.'
 				}
 			]
 		},
 
 		video: {
 			title: 'Conoce Artemis Voice',
-			body: 'Un minuto con Artemis Voice: cuatro voces reales, errores detectados mientras escribes y MIDI listo para tu DAW.',
+			body: 'Un minuto con el motor de conducción de voces que está en el corazón de Artemis Voice: cuatro voces reales, errores detectados mientras escribes y MIDI listo para tu DAW.',
 			play: 'Reproducir el tráiler',
 			soon: 'Video de demostración muy pronto',
 			soonDetail: 'Mientras tanto, las pantallas de abajo son el plugin real.',
@@ -406,7 +453,7 @@
 
 		featuresTitle: 'Un compañero de armonía que conoce las reglas',
 		featuresIntro:
-			'Artemis Voice escribe como un arreglador formado y corrige como un profesor exigente, y la última palabra sobre cada nota siempre es tuya.',
+			'Artemis Voice escribe como un arreglador formado, corrige como un profesor exigente y te deja escuchar el resultado con tu propia orquesta. La última palabra sobre cada nota siempre es tuya.',
 
 		features: [
 			{
@@ -436,6 +483,33 @@
 				badges: ['Pivote · I = IV', 'Escribe “V65” y pulsa Enter']
 			},
 			{
+				id: 'orchestrator',
+				title: 'Orquéstalo nota por nota',
+				body: 'Activa Orquestador y cada nota muestra un círculo pequeño. Elige los instrumentos que la tocan y lleva cada línea hacia las notas siguientes, de una voz a otra: los chelos pueden dejar el bajo para tomar la melodía del tenor mientras los contrabajos entran debajo. Bosquejas la orquestación sobre una armonía que ya respeta las reglas, y ves de un vistazo en qué registro se mueve cada instrumento.',
+				points: [
+					'Cuerdas, maderas y metales en orden de partitura, Flauta 2 y divisi (Violines 1 div. a / b), una pista de percusión e instrumentos propios con el nombre que quieras.',
+					'Elige varias notas con Ctrl + clic y dales un instrumento en dos clics. Las notas que se tocan se unen en una sola línea.',
+					'Cada instrumento suena en su propio canal MIDI, hasta 16, y Arrastrar MIDI te da una pista por instrumento.'
+				],
+				image: 'orchestrator-menu.png',
+				alt: 'El menú de instrumentos abierto sobre una nota en modo orquestador: los instrumentos de la obra y más para agregar, en orden de partitura.',
+				badges: ['Hasta 16 instrumentos', 'Líneas entre las voces']
+			},
+			{
+				id: 'instruments',
+				title: 'Tus librerías dentro de Artemis',
+				body: 'Carga Kontakt, SINE, HALion o cualquier instrumento VST3 directamente dentro de Artemis. Cada voz o instrumento suena en su propio canal, con las dinámicas que escribes, así que escuchas algo muy cercano al resultado final sin enrutar ni una pista MIDI.',
+				points: [
+					'Con una pista alcanza: el sonido sale de Artemis, y tu DAW guarda el instrumento y sus sonidos con el proyecto.',
+					'Dinámicas por instrumento, de pp a ff con crescendos y diminuendos, enviadas como CC1 y como velocity.',
+					'16 salidas estéreo: cada salida de Kontakt o HALion puede ir a su propio canal del mezclador.',
+					'También en Ableton Live: dentro de Artemis, cada instrumento conserva su propio canal.'
+				],
+				image: 'orchestrator-dynamics.png',
+				alt: 'Los chelos elegidos en modo orquestador: su línea pasa del bajo a la melodía del tenor en el compás 5, y la pista de dinámicas de abajo sube de p a f.',
+				badges: ['p → f, como CC1 y velocity', 'Cualquier instrumento VST3']
+			},
+			{
 				id: 'editing',
 				title: 'Edición al nivel de un DAW, en dos vistas',
 				body: 'Pasa de la vista Edit (piano roll) a la vista Arrange (una pista por voz) con una sola tecla, o lleva Artemis a pantalla completa.',
@@ -443,6 +517,7 @@
 					'Haz doble clic y arrastra para dibujar una nota con su duración. Un solo deshacer la quita.',
 					'Q cuantiza los ataques, W cuantiza las duraciones y E une las notas en legato.',
 					'Cada nota que escribes, seleccionas o mueves suena al instante con tus propias librerías.',
+					'Shift + clic o Ctrl + clic suma notas a la selección, como en cualquier DAW.',
 					'Mantén R para avanzar paso a paso y escuchar todas las voces que suenan en cada ataque.'
 				],
 				image: 'arrange-view.png',
@@ -454,13 +529,13 @@
 				title: 'Hecho para tu forma de trabajar',
 				body: 'Haz que Artemis se vea y responda a tu manera, y así se queda en cada sesión.',
 				points: [
-					'Tres temas, Dark, Gray y Light, con un control de brillo que mantiene legibles el texto y las teclas.',
-					'Tus propios colores para la interfaz, el editor, la cuadrícula y cada una de las cuatro voces.',
+					'Cuatro temas, Artemis, Dark, Gray y Light, con un control de brillo que mantiene legibles el texto y las teclas.',
+					'Tus propios colores para la interfaz, las cuatro voces y cada instrumento del orquestador, y cuatro tamaños de letra.',
 					'Todos los atajos de teclado se pueden reasignar, y la barra espaciadora siempre sigue siendo el play y el stop de tu DAW.'
 				],
 				image: 'settings.png',
 				alt: 'El panel Settings con colores predefinidos, un control de brillo y un selector de color.',
-				badges: ['Dark · Gray · Light', 'Atajos reasignables']
+				badges: ['Artemis · Dark · Gray · Light', 'Atajos reasignables']
 			}
 		],
 
@@ -469,13 +544,13 @@
 			cards: [
 				{
 					icon: 'midi',
-					title: 'Motor MIDI puro',
-					body: 'Hace sonar Kontakt, Opus, SINE o cualquier instrumento que ya tengas. No hay nada que descargar.'
+					title: 'Suena con tus instrumentos',
+					body: 'Kontakt, SINE, HALion o cualquier instrumento VST3 dentro de Artemis, o los instrumentos de tu DAW por MIDI.'
 				},
 				{
 					icon: 'drag',
 					title: 'Arrastra y suelta en tu DAW',
-					body: 'Las cuatro voces, solo la armonía o una sola voz, directo a una pista como MIDI.'
+					body: 'Las cuatro voces, una sola voz o, en modo orquestador, una pista por instrumento, directo a tu DAW como MIDI.'
 				},
 				{
 					icon: 'license',
@@ -489,13 +564,13 @@
 				},
 				{
 					icon: 'channels',
-					title: 'Cuatro voces, cuatro canales',
-					body: 'Ch 1–4 manda cada voz a su propio instrumento. All Ch 1 las mantiene en uno solo.'
+					title: 'Hasta 16 instrumentos',
+					body: 'En modo orquestador cada instrumento tiene su propio canal MIDI. Ch 1–4 hace lo mismo con las cuatro voces.'
 				},
 				{
 					icon: 'chip',
 					title: 'Ligero: C++ / JUCE 9',
-					body: 'Un VST3 nativo que no genera audio propio, así que casi no usa tu CPU.'
+					body: 'Código nativo que apenas usa tu CPU, para que la potencia quede para tus librerías.'
 				}
 			]
 		},
@@ -505,13 +580,15 @@
 			systemCaption: 'Requisitos del sistema',
 			system: [
 				{ label: 'Sistema operativo', value: 'Windows 10 o Windows 11, 64 bits' },
-				{ label: 'Formato del plugin', value: 'Instrumento VST3 con salida MIDI' },
+				{ label: 'Formato del plugin', value: 'Instrumento VST3 con salida MIDI y 16 salidas de audio estéreo' },
+				{ label: 'Instrumentos dentro', value: 'Cualquier instrumento VST3 de tu computadora (Kontakt, HALion, SINE, Opus...)' },
 				{
 					label: 'Descarga',
 					value: '.zip con Artemis Voice.vst3, listo para copiar en C:\\Program Files\\Common Files\\VST3'
 				},
-				{ label: 'Sonidos', value: 'No incluye. Usa tus propios instrumentos virtuales' },
-				{ label: 'Licencia', value: 'Perpetua, pago único, funciona sin conexión' },
+				{ label: 'Sonidos', value: 'Un sonido de prueba para escuchar mientras trabajas. Para el sonido real, tus propios instrumentos virtuales' },
+				{ label: 'Licencia', value: 'Perpetua, pago único. Se activa una vez en hasta dos computadoras y después funciona sin internet' },
+				{ label: 'Demo', value: 'Gratis: escribe, captura, armoniza y escucha. La salida MIDI, el orquestador y los instrumentos dentro vienen con la licencia' },
 				{ label: 'Precio', value: 'USD 25' }
 			],
 			dawCaption: 'Compatibilidad con DAWs',
@@ -519,21 +596,21 @@
 			daws: [
 				{
 					name: 'Nuendo / Cubase',
-					status: 'Multicanal (Ch 1–4)',
+					status: 'Multicanal',
 					detail:
-						'Probado. Cada voz va a su propio instrumento mediante pistas MIDI que toman la salida de Artemis. Captura, sincronía y arrastrar y soltar.'
-				},
-				{
-					name: 'Otros DAWs VST3',
-					status: 'Multicanal (Ch 1–4)',
-					detail:
-						'Compatible con los DAWs que admiten el enrutamiento MIDI multicanal desde un plugin VST3, como Reaper: cada voz puede tocar su propio instrumento.'
+						'Probado. Carga tu instrumento dentro de Artemis, o manda cada voz o instrumento a su propio instrumento con pistas MIDI que toman la salida de Artemis. Activate Outputs te da las 16 salidas estéreo. Captura, sincronía y arrastrar y soltar.'
 				},
 				{
 					name: 'Ableton Live',
-					status: 'Un canal (All Ch 1)',
+					status: 'Multicanal dentro de Artemis',
 					detail:
-						'Live junta el MIDI de un plugin en un solo canal, así que la reproducción usa All Ch 1. Arrastrar y soltar las cuatro voces funciona por completo.'
+						'Probado. Live junta la salida MIDI de un plugin en un solo canal, así que carga tu instrumento dentro de Artemis: ahí cada voz o instrumento conserva su propio canal. Arrastrar y soltar funciona por completo.'
+				},
+				{
+					name: 'Otros DAWs VST3',
+					status: 'Multicanal dentro de Artemis',
+					detail:
+						'Cualquier DAW que cargue instrumentos VST3 puede tocar Artemis con un instrumento dentro. Mandar su MIDI a otras pistas en varios canales depende del DAW (Reaper lo permite).'
 				}
 			]
 		},
@@ -580,15 +657,29 @@
 				{
 					question: '¿Artemis Voice incluye sonidos propios?',
 					answer: [
-						'No. Artemis Voice es un motor MIDI: escribe y reproduce MIDI, y el sonido lo ponen tus propios instrumentos virtuales, ya sea una librería de Kontakt, Opus, SINE, un piano o cualquier otro instrumento que reciba MIDI.',
-						'El plugin trae un tono de prueba simple, para que puedas escuchar una disposición de las voces antes de conectar nada.'
+						'Trae un sonido de prueba simple, para que puedas escuchar una disposición de las voces antes de configurar nada.',
+						'Para el sonido real, carga tu propio instrumento VST3 dentro de Artemis (Kontakt, SINE, HALion, Opus o cualquier otro), o manda el MIDI de Artemis a los instrumentos de tu DAW.'
+					]
+				},
+				{
+					question: '¿Qué instrumentos puedo cargar dentro de Artemis?',
+					answer: [
+						'Cualquier instrumento VST3 de tu carpeta VST3. Lo eliges desde el botón de instrumento y eliges sus sonidos en su propia ventana (en Kontakt, un instrumento por canal MIDI). Tu DAW lo guarda en el proyecto con sus sonidos.',
+						'NotePerformer solo funciona dentro de Sibelius, Dorico y Finale, así que no se puede cargar aquí.'
+					]
+				},
+				{
+					question: '¿Qué puedo hacer en el modo orquestador?',
+					answer: [
+						'Darle a cada nota los instrumentos que la tocan y armar la línea de cada instrumento a través de las voces: hasta 16 instrumentos en orden de partitura, con divisi, una pista de percusión e instrumentos con el nombre que tú elijas.',
+						'Cada instrumento suena en su propio canal MIDI con sus propias dinámicas (de pp a ff, crescendos y diminuendos), y Arrastrar MIDI exporta una pista por instrumento. Si desactivas la casilla, Artemis vuelve a las cuatro voces y tu orquestación se conserva.'
 					]
 				},
 				{
 					question: '¿Cómo funciona en Ableton Live y en Nuendo/Cubase?',
 					answer: [
-						'En Nuendo y Cubase, envía tu pista de melodía a Artemis para capturarla y después crea pistas MIDI que tomen la salida de Artemis. Con Ch 1–4, cada voz toca su propio instrumento.',
-						'Ableton Live junta el MIDI de un plugin en un solo canal, así que usa All Ch 1 para tocar la armonía con un instrumento. Para darle a cada voz su propio instrumento, arrastra voces sueltas, o las cuatro, a pistas MIDI separadas.'
+						'En los dos, lo más simple es cargar tu instrumento dentro de Artemis: una sola pista, y cada voz o instrumento en su propio canal. Para capturar una melodía, envía tu pista de melodía a Artemis.',
+						'En Nuendo y Cubase también puedes crear pistas MIDI que tomen la salida de Artemis (Ch 1–4, o un canal por instrumento en modo orquestador). Ableton Live junta el MIDI de un plugin en un solo canal, así que fuera de Artemis usa All Ch 1, o arrastra voces o instrumentos sueltos a pistas MIDI separadas.'
 					]
 				},
 				{
@@ -609,7 +700,7 @@
 				{
 					question: '¿Habrá actualizaciones o versión para macOS?',
 					answer: [
-						'Artemis Voice está en desarrollo activo, y las versiones nuevas se anuncian en esta página.',
+						'Artemis Voice está en desarrollo activo. Cuando sale una versión nueva aparece un punto en el menú de Artemis, y quien lo compró la descarga desde su biblioteca de Gumroad sin volver a activarlo.',
 						'Hay una versión para macOS planeada, pero todavía no tiene fecha. Windows va primero.'
 					]
 				}
@@ -618,13 +709,13 @@
 
 		final: {
 			title: 'Lleva Artemis Voice a tu próxima sesión.',
-			body: 'Cuatro voces que siguen las reglas, bajo tu control, en el DAW que ya usas.',
+			body: 'Cuatro voces que siguen las reglas y una orquesta para probarlas, en el DAW que ya usas.',
 			buy: 'Comprar Artemis Voice — USD 25',
 			facts: 'USD 25 · Demo gratis · Funciona sin internet una vez activado',
 			supportLead: '¿Preguntas o problemas? Escribe a',
 			back: '← Volver al portfolio',
 			trademark:
-				'VST es una marca registrada de Steinberg Media Technologies GmbH, registrada en Europa y otros países.',
+				'VST es una marca registrada de Steinberg Media Technologies GmbH, registrada en Europa y otros países. Kontakt, HALion, SINE, Opus y otros nombres de productos son marcas de sus respectivos dueños y se usan aquí solo para describir la compatibilidad.',
 			copyright: '© 2026 Augusto Bosco'
 		}
 	};
@@ -707,7 +798,7 @@
 	/>
 	<meta property="og:title" content={seo.ogTitle} />
 	<meta property="og:type" content="product" />
-	<meta property="og:image" content="https://augustobosco.com/artemis-voice/hero-edit.png" />
+	<meta property="og:image" content="https://augustobosco.com/artemis-voice/orchestrator.png" />
 	<meta name="theme-color" content="#05070b" />
 </svelte:head>
 
@@ -790,10 +881,10 @@
 					<VoiceLines />
 				</div>
 				<StudioFrame
-					src={`${IMAGE_FOLDER}/hero-edit.png`}
+					src={`${IMAGE_FOLDER}/orchestrator.png`}
 					alt={t.hero.imageAlt}
-					width={IMAGE_SIZES['hero-edit.png'].width}
-					height={IMAGE_SIZES['hero-edit.png'].height}
+					width={IMAGE_SIZES['orchestrator.png'].width}
+					height={IMAGE_SIZES['orchestrator.png'].height}
 					eager
 				/>
 			</div>
@@ -868,7 +959,7 @@
 			</div>
 
 			{#each t.features as feature, i (feature.id)}
-				<article class="feature" class:flip={i % 2 === 1} style="--voice: {VOICE_COLORS[i]}">
+				<article class="feature" class:flip={i % 2 === 1} style="--voice: {VOICE_COLORS[i % VOICE_COLORS.length]}">
 					<div class="feature-text">
 						<span class="voice-tag" aria-hidden="true"></span>
 						<h3>{feature.title}</h3>
@@ -886,11 +977,11 @@
 							alt={feature.alt}
 							width={IMAGE_SIZES[feature.image].width}
 							height={IMAGE_SIZES[feature.image].height}
-							glow={VOICE_COLORS[i]}
+							glow={VOICE_COLORS[i % VOICE_COLORS.length]}
 							sketch={feature.image === 'arrange-view.png' ? 'arrange' : 'edit'}
 							badges={feature.badges.map((text, b) => ({
 								text,
-								color: i === 0 && b === 0 ? ALERT_RED : VOICE_COLORS[i]
+								color: i === 0 && b === 0 ? ALERT_RED : VOICE_COLORS[i % VOICE_COLORS.length]
 							}))}
 						/>
 					</div>
