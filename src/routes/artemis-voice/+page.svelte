@@ -31,6 +31,8 @@
 	import Icon from '$lib/artemis-voice/Icon.svelte';
 	import SetupGuide from '$lib/artemis-voice/SetupGuide.svelte';
 	import { VOICE_COLORS } from '$lib/artemis-voice/voicing';
+	// La versión publicada: la misma que avisa a Artemis de una versión nueva (no hace falta tocarla acá)
+	import latest from '../../../static/artemis-voice/latest.json';
 
 	const IMAGE_FOLDER = '/artemis-voice';
 	const SETUP_FOLDER = '/artemis-voice/setup';
@@ -223,7 +225,7 @@
 				{
 					icon: 'license',
 					title: 'Perpetual license',
-					body: 'Pay once: no subscription, no account. Activate it once on up to two computers, then it works offline.'
+					body: 'Pay once: no subscription, no account. Activate it once on up to three computers, then it works offline.'
 				},
 				{
 					icon: 'sync',
@@ -255,7 +257,7 @@
 					value: '.zip with Artemis Voice.vst3, ready to copy into C:\\Program Files\\Common Files\\VST3'
 				},
 				{ label: 'Sounds', value: 'A preview sound for listening while you work. For the real sound, your own virtual instruments' },
-				{ label: 'License', value: 'Perpetual, single payment. Activate once on up to two computers, then it works offline' },
+				{ label: 'License', value: 'Perpetual, single payment. Activate once on up to three computers, then it works offline' },
 				{ label: 'Demo', value: 'Free: write, capture, harmonize and listen. MIDI out, the orchestrator and instruments inside come with the license' },
 				{ label: 'Price', value: '$25 USD' }
 			],
@@ -353,7 +355,8 @@
 				{
 					question: 'Is there an account, an activation or a subscription?',
 					answer: [
-						'No account and no subscription: you pay once. You activate Artemis Voice once on each computer, up to two per purchase, with the license key in your receipt. After that it never needs the internet.',
+						'No account and no subscription: you pay once. You activate Artemis Voice once on each computer, up to three per purchase, with the license key in your receipt. After that it never needs the internet.',
+						'Changing computers? On the activation page, in My computers, you free the one you no longer use and activate the new one, on your own.',
 						'Until it is activated it runs as a free demo, so you can try it first.'
 					]
 				},
@@ -555,7 +558,7 @@
 				{
 					icon: 'license',
 					title: 'Licencia perpetua',
-					body: 'Pagas una vez: sin suscripción, sin cuenta. Lo activas una vez en hasta dos computadoras y después funciona sin internet.'
+					body: 'Pagas una vez: sin suscripción, sin cuenta. Lo activas una vez en hasta tres computadoras y después funciona sin internet.'
 				},
 				{
 					icon: 'sync',
@@ -587,7 +590,7 @@
 					value: '.zip con Artemis Voice.vst3, listo para copiar en C:\\Program Files\\Common Files\\VST3'
 				},
 				{ label: 'Sonidos', value: 'Un sonido de prueba para escuchar mientras trabajas. Para el sonido real, tus propios instrumentos virtuales' },
-				{ label: 'Licencia', value: 'Perpetua, pago único. Se activa una vez en hasta dos computadoras y después funciona sin internet' },
+				{ label: 'Licencia', value: 'Perpetua, pago único. Se activa una vez en hasta tres computadoras y después funciona sin internet' },
 				{ label: 'Demo', value: 'Gratis: escribe, captura, armoniza y escucha. La salida MIDI, el orquestador y los instrumentos dentro vienen con la licencia' },
 				{ label: 'Precio', value: 'USD 25' }
 			],
@@ -685,7 +688,8 @@
 				{
 					question: '¿Hace falta una cuenta, una activación o una suscripción?',
 					answer: [
-						'Sin cuenta y sin suscripción: pagas una vez. Activas Artemis Voice una vez en cada computadora, hasta dos por compra, con la clave de licencia de tu recibo. Después no necesita internet nunca más.',
+						'Sin cuenta y sin suscripción: pagas una vez. Activas Artemis Voice una vez en cada computadora, hasta tres por compra, con la clave de licencia de tu recibo. Después no necesita internet nunca más.',
+						'¿Cambias de computadora? En la página de activación, en Mis computadoras, liberas la que ya no usas y activas la nueva, por tu cuenta.',
 						'Mientras no está activado funciona como demo gratis, así que puedes probarlo antes.'
 					]
 				},
@@ -725,6 +729,45 @@
 	const t = $derived(idioma === 'es' ? es : en);
 	const seo = $derived(t.seo);
 	const otroIdioma = $derived(idioma === 'es' ? 'en' : 'es');
+
+	// ============================================================
+	// SEO: LA FICHA DEL PRODUCTO PARA GOOGLE (datos estructurados)
+	// ============================================================
+	// Google lee esto para saber qué es Artemis Voice: nombre, precio, sistema, versión y capturas.
+	// Todo sale de lo que ya está en la página (los textos de "seo", el precio, CHECKOUT_URL,
+	// DEMO_URL y latest.json). Si cambia el precio, cambialo también acá (PRICE_USD).
+	const SITE_URL = 'https://augustobosco.com';
+	const PRICE_USD = '25';
+	const pageUrl = $derived(`${SITE_URL}${page.url.pathname}`);
+	const productData = $derived({
+		'@context': 'https://schema.org',
+		'@type': 'SoftwareApplication',
+		name: 'Artemis Voice',
+		description: seo.description,
+		url: pageUrl,
+		applicationCategory: 'MultimediaApplication',
+		applicationSubCategory: idioma === 'es' ? 'Plugin VST3' : 'VST3 plug-in',
+		operatingSystem: 'Windows 10, Windows 11 (64-bit)',
+		softwareVersion: latest.version,
+		image: `${SITE_URL}${IMAGE_FOLDER}/hero-edit.png`,
+		screenshot: ['hero-edit.png', 'orchestrator.png', 'counterpoint.png', 'harmony.png', 'arrange-view.png'].map(
+			(file) => `${SITE_URL}${IMAGE_FOLDER}/${file}`
+		),
+		featureList: t.features.map((feature) => feature.title),
+		downloadUrl: `${SITE_URL}${DEMO_URL}`,
+		offers: {
+			'@type': 'Offer',
+			price: PRICE_USD,
+			priceCurrency: 'USD',
+			availability: 'https://schema.org/InStock',
+			url: CHECKOUT_URL
+		},
+		author: { '@type': 'Person', name: 'Augusto Bosco', url: `${SITE_URL}/` }
+	});
+	// Dentro de la página va como un <script type="application/ld+json"> (el "<" escrito así no puede cerrarlo)
+	const productScript = $derived(
+		`<script type="application/ld+json">${JSON.stringify(productData).replace(/</g, '\\u003c')}</` + `script>`
+	);
 
 	const sections = $derived([
 		{ id: 'overview', label: t.nav.overview },
@@ -797,9 +840,16 @@
 		href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap"
 	/>
 	<meta property="og:title" content={seo.ogTitle} />
+	<meta property="og:description" content={seo.description} />
 	<meta property="og:type" content="product" />
+	<meta property="og:url" content={pageUrl} />
+	<meta property="og:site_name" content="Augusto Bosco" />
 	<meta property="og:image" content="https://augustobosco.com/artemis-voice/hero-edit.png" />
+	<meta property="og:image:width" content="2640" />
+	<meta property="og:image:height" content="1500" />
+	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="theme-color" content="#05070b" />
+	{@html productScript}
 </svelte:head>
 
 <div class="product">
