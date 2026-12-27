@@ -89,7 +89,7 @@
 			demo: 'Download the free demo',
 			demoNote: 'Free demo for Windows (VST3). A license unlocks MIDI out, the orchestrator, instruments inside Artemis and everything else.',
 			imageAlt:
-				'Artemis Voice in orchestrator mode: horn and strings over a four-voice harmony, the cellos’ line moving from the bass to the tenor’s melody, chord symbols above and a dynamics lane from p to f below.',
+				'Artemis Voice in the Edit view: four colored voices in a piano roll, chord symbols above them, the melody passing from the soprano to the tenor and a parallel-fifths warning in red.',
 			indicators: [
 				{
 					title: 'Real-time counterpoint',
@@ -159,8 +159,8 @@
 					'Choose several notes with Ctrl + click and give them an instrument in two clicks. Notes that touch join into one line.',
 					'Each instrument plays on its own MIDI channel, up to 16, and Drag MIDI gives you one track per instrument.'
 				],
-				image: 'orchestrator-menu.png',
-				alt: 'The instrument menu open over a note in orchestrator mode: the instruments of the piece, and more to add in score order.',
+				image: 'orchestrator.png',
+				alt: 'Artemis Voice in orchestrator mode: horn and strings over a four-voice harmony, the cellos’ line moving from the bass to the tenor’s melody, chord symbols above and a dynamics lane from p to f below.',
 				badges: ['Up to 16 instruments', 'Lines across the voices']
 			},
 			{
@@ -421,7 +421,7 @@
 			demo: 'Descargar la demo gratis',
 			demoNote: 'Demo gratis para Windows (VST3). La licencia habilita la salida MIDI, el orquestador, los instrumentos dentro de Artemis y todo lo demás.',
 			imageAlt:
-				'Artemis Voice en modo orquestador: corno y cuerdas sobre una armonía a cuatro voces, la línea de los chelos pasando del bajo a la melodía del tenor, los cifrados encima y una pista de dinámicas de p a f debajo.',
+				'Artemis Voice en la vista Edit: cuatro voces de colores en un piano roll, los cifrados de los acordes encima, la melodía pasando de la soprano al tenor y un aviso de quintas paralelas en rojo.',
 			indicators: [
 				{
 					title: 'Contrapunto en tiempo real',
@@ -491,8 +491,8 @@
 					'Elige varias notas con Ctrl + clic y dales un instrumento en dos clics. Las notas que se tocan se unen en una sola línea.',
 					'Cada instrumento suena en su propio canal MIDI, hasta 16, y Arrastrar MIDI te da una pista por instrumento.'
 				],
-				image: 'orchestrator-menu.png',
-				alt: 'El menú de instrumentos abierto sobre una nota en modo orquestador: los instrumentos de la obra y más para agregar, en orden de partitura.',
+				image: 'orchestrator.png',
+				alt: 'Artemis Voice en modo orquestador: corno y cuerdas sobre una armonía a cuatro voces, la línea de los chelos pasando del bajo a la melodía del tenor, los cifrados encima y una pista de dinámicas de p a f debajo.',
 				badges: ['Hasta 16 instrumentos', 'Líneas entre las voces']
 			},
 			{
@@ -798,7 +798,7 @@
 	/>
 	<meta property="og:title" content={seo.ogTitle} />
 	<meta property="og:type" content="product" />
-	<meta property="og:image" content="https://augustobosco.com/artemis-voice/orchestrator.png" />
+	<meta property="og:image" content="https://augustobosco.com/artemis-voice/hero-edit.png" />
 	<meta name="theme-color" content="#05070b" />
 </svelte:head>
 
@@ -881,10 +881,10 @@
 					<VoiceLines />
 				</div>
 				<StudioFrame
-					src={`${IMAGE_FOLDER}/orchestrator.png`}
+					src={`${IMAGE_FOLDER}/hero-edit.png`}
 					alt={t.hero.imageAlt}
-					width={IMAGE_SIZES['orchestrator.png'].width}
-					height={IMAGE_SIZES['orchestrator.png'].height}
+					width={IMAGE_SIZES['hero-edit.png'].width}
+					height={IMAGE_SIZES['hero-edit.png'].height}
 					eager
 				/>
 			</div>
